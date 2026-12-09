@@ -70,52 +70,24 @@ const checkout = async () => {
       notify(stockErrors[0], 'warning')
       return
     }
-    const productMap = new Map(activeProducts.map((product) => [String(product.id), product]))
-    const serverItems = globalState.cart.map((item) => {
-      const product = productMap.get(String(item.productId))
-      return { productId: String(item.productId), name: product.name, price: Number(product.price), quantity: Number(item.quantity) }
-    })
-    const serverSubtotal = serverItems.reduce((sum, item) => sum + item.price * item.quantity, 0)
-    const serverShipping = serverSubtotal >= 500000 || serverSubtotal === 0 ? 0 : 30000
-    const serverTotal = serverSubtotal + serverShipping
-    const order = {
-      id: `ord${Date.now()}`,
-      userId,
-      customerName: form.customerName.trim(),
-      phone: form.phone.trim(),
-      address: form.address.trim(),
-      items: serverItems,
-      totalAmount: serverTotal,
-      status: 0,
-      createdAt: new Date().toLocaleString('vi-VN')
-    }
-    const decrementedItems = []
-    try {
-      for (const item of serverItems) {
-        const product = productMap.get(String(item.productId))
-        const nextStock = Number(product.stockQuantity) - item.quantity
-        await requestJson(`${API_URL}/products/${encodeURIComponent(item.productId)}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ stockQuantity: nextStock })
-        })
-        decrementedItems.push({ productId: item.productId, stockQuantity: Number(product.stockQuantity) })
-      }
-      await requestJson(`${API_URL}/orders`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(order)
+    const items = globalState.cart.map((item) => ({
+      productId: String(item.productId),
+      quantity: Number(item.quantity)
+    }))
+    await requestJson(`${API_URL}/orders`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Idempotency-Key': `checkout-${crypto.randomUUID()}`
+      },
+      body: JSON.stringify({
+        userId,
+        customerName: form.customerName.trim(),
+        phone: form.phone.trim(),
+        address: form.address.trim(),
+        items
       })
-    } catch (error) {
-      for (const item of decrementedItems) {
-        await requestJson(`${API_URL}/products/${encodeURIComponent(item.productId)}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ stockQuantity: item.stockQuantity })
-        })
-      }
-      throw error
-    }
+    })
     globalState.cart = []
     saveCartToStorage()
     notify('Đặt hàng thành công! Đơn hàng đang chờ xác nhận.')

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { adjustOrderStock, getStockQuantity, validateCartStock, validateProduct } from '../src/config/productUtils.js'
+import { getStockQuantity, validateCartStock, validateProduct } from '../src/config/productUtils.js'
 import { PRODUCT_CATEGORIES } from '../src/config/constants.js'
 import { addToCart, globalState } from '../src/config/store.js'
 
@@ -59,17 +59,6 @@ describe('Inventory', () => {
     expect(addToCart({ id: 'p1', name: 'Test', price: 100000, stockQuantity: 5 }, 1)).toBe(true)
     expect(globalState.cart).toHaveLength(1)
     expect(addToCart({ id: 'p2', name: 'Hết hàng', price: 100000, stockQuantity: 0 }, 1)).toBe(false)
-    vi.unstubAllGlobals()
-  })
-  it('PRODUCT-016: restores stock once for a cancelled order', async () => {
-    const fetchMock = vi.fn()
-      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ id: 'p1', stockQuantity: 2 }) })
-      .mockResolvedValueOnce({ ok: true, status: 204, json: async () => null })
-    vi.stubGlobal('fetch', fetchMock)
-    await adjustOrderStock({ items: [{ productId: 'p1', quantity: 3 }] }, 1)
-    expect(fetchMock).toHaveBeenCalledTimes(2)
-    const patchBody = JSON.parse(fetchMock.mock.calls[1][1].body)
-    expect(patchBody.stockQuantity).toBe(5)
     vi.unstubAllGlobals()
   })
 })

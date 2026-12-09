@@ -1,4 +1,4 @@
-import { API_URL, PRODUCT_CATEGORIES, requestJson } from './constants.js'
+import { PRODUCT_CATEGORIES } from './constants.js'
 
 export const normalizeText = (value) => String(value ?? '').trim()
 
@@ -6,7 +6,6 @@ export const getStockQuantity = (product) => {
   const stock = Number(product?.stockQuantity)
   return Number.isFinite(stock) ? Math.max(0, Math.floor(stock)) : 0
 }
-
 export const validateProduct = (form, products, isEdit = false) => {
   const name = normalizeText(form.name)
   const code = normalizeText(form.code || form.id)
@@ -41,25 +40,3 @@ export const validateCartStock = (cart, products) => {
   }
   return result
 }
-
-export const adjustOrderStock = async (order, direction = 1) => {
-  const quantities = new Map()
-  for (const item of order.items || []) {
-    const productId = String(item.productId)
-    quantities.set(productId, (quantities.get(productId) || 0) + Number(item.quantity || 0))
-  }
-  for (const [productId, quantity] of quantities) {
-    try {
-      const product = await requestJson(`${API_URL}/products/${encodeURIComponent(productId)}`)
-      await requestJson(`${API_URL}/products/${encodeURIComponent(productId)}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ stockQuantity: Math.max(0, getStockQuantity(product) + direction * quantity) })
-      })
-    } catch (error) {
-      if (!error.message.includes('(404)')) throw error
-    }
-  }
-}
-
-export const restoreOrderStock = (order) => adjustOrderStock(order, 1)

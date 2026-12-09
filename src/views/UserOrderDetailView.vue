@@ -1,55 +1,59 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { API_URL, ORDER_STATUS, CookieHelper, formatCurrency, requestJson } from '../config/constants.js'
 import { notify } from '../config/store.js'
-import { adjustOrderStock, restoreOrderStock } from '../config/productUtils.js'
+import { canCancelUserOrder, canCompleteUserOrder, normalizeUserId, orderBelongsToUser } from '../config/orderUtils.js'
 
 const route = useRoute()
 const order = ref(null)
 const loading = ref(true)
 const busy = ref(false)
 const steps = computed(() => [0, 1, 2, 3, 4])
+let loadSequence = 0
 const loadOrder = async () => {
+  const requestedId = String(route.params.id || '')
+  const sequence = ++loadSequence
+  order.value = null
+  loading.value = true
+  const userId = normalizeUserId(CookieHelper.get('userId'))
+  if (!userId) {
+    if (sequence === loadSequence) loading.value = false
+    return
+  }
   try {
-    const result = await requestJson(`${API_URL}/orders/${encodeURIComponent(route.params.id)}`)
-    if (result.userId === CookieHelper.get('userId')) order.value = result
+    const result = await requestJson(`${API_URL}/orders/${encodeURIComponent(requestedId)}?userId=${encodeURIComponent(userId)}`)
+    if (sequence === loadSequence && orderBelongsToUser(result, userId)) order.value = result
   } catch (error) {
     if (!error.message.includes('(404)')) notify('Không tải được chi tiết đơn hàng.', 'danger')
   } finally {
-    loading.value = false
+    if (sequence === loadSequence) loading.value = false
   }
 }
-onMounted(loadOrder)
+watch(() => route.params.id, loadOrder, { immediate: true })
 
 const updateStatus = async (status) => {
+  const userId = normalizeUserId(CookieHelper.get('userId'))
   if (busy.value) return
-  if (!order.value || order.value.userId !== CookieHelper.get('userId')) return
+  if ((status === -1 && !canCancelUserOrder(order.value, userId)) ||
+      (status === 4 && !canCompleteUserOrder(order.value, userId))) return
+  if (status !== -1 && status !== 4) return
   if (status === -1 && !window.confirm('Bạn có chắc muốn huỷ đơn hàng này?')) return
   busy.value = true
   try {
-    const current = await requestJson(`${API_URL}/orders/${encodeURIComponent(order.value.id)}`)
-    if (current.userId !== CookieHelper.get('userId')) return
-    if ((status === -1 && current.status !== 0) || (status === 4 && current.status !== 3)) {
-      order.value.status = current.status
-      notify('Trạng thái đơn hàng đã thay đổi. Chi tiết đã được cập nhật.', 'warning')
-      return
-    }
-    if (status === -1) await restoreOrderStock(current)
-    try {
-      await requestJson(`${API_URL}/orders/${encodeURIComponent(order.value.id)}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status })
-      })
-    } catch (error) {
-      if (status === -1) await adjustOrderStock(current, -1)
-      throw error
-    }
-    order.value.status = status
+    const action = status === -1 ? 'cancel' : 'complete'
+    order.value = await requestJson(`${API_URL}/orders/${encodeURIComponent(order.value.id)}/${action}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userId })
+    })
     notify(status === 4 ? 'Đã xác nhận nhận hàng.' : 'Đơn hàng đã được huỷ.')
   } catch (error) {
-    notify('Không thể cập nhật đơn hàng.', 'danger')
+    if (error.message.includes('(409)')) {
+      notify('Trạng thái đơn hàng đã thay đổi. Vui lòng tải lại trang.', 'warning')
+    } else {
+      notify('Không thể cập nhật đơn hàng.', 'danger')
+    }
   } finally {
     busy.value = false
   }
@@ -75,7 +79,7 @@ const updateStatus = async (status) => {
         <div class="col-md-6"><h6 class="fw-bold">Thông tin nhận hàng</h6><div>{{ order.customerName }}</div><div>{{ order.phone }}</div><div class="text-secondary">{{ order.address }}</div></div>
         <div class="col-md-6 text-md-end"><div class="text-secondary">Tổng thanh toán</div><div class="fs-3 fw-bold text-warning">{{ formatCurrency(order.totalAmount) }}</div></div>
       </div>
-      <div class="d-flex justify-content-end gap-2 mt-4"><button v-if="order.status === 0" class="btn btn-outline-danger" @click="updateStatus(-1)">Huỷ đơn</button><button v-if="order.status === 3" class="btn btn-success" @click="updateStatus(4)">Đã nhận hàng</button></div>
+      <div class="d-flex justify-content-end gap-2 mt-4"><button v-if="canCancelUserOrder(order, CookieHelper.get('userId'))" class="btn btn-outline-danger" @click="updateStatus(-1)">Huỷ đơn</button><button v-if="canCompleteUserOrder(order, CookieHelper.get('userId'))" class="btn btn-success" @click="updateStatus(4)">Đã nhận hàng</button></div>
     </article>
   </section>
 </template>

@@ -136,7 +136,7 @@
       "name": "Bộ Muỗng Vá Silicone Dủ Phát 5 Món",
       "category": "Dụng cụ nấu nướng",
       "price": 99000,
-      "stockQuantity": 100,
+      "stockQuantity": 99,
       "image": "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500&q=80",
       "description": "Bộ 5 muỗng vá silicone Dủ Phát gồm các dụng cụ cơ bản để đảo, múc và phục vụ món ăn. Chất liệu silicone chịu nhiệt, bề mặt mềm giúp hạn chế làm xước lớp chống dính khi thao tác nhẹ nhàng. Dụng cụ có thể rửa sạch sau khi dùng.",
       "status": "ACTIVE",
@@ -629,6 +629,24 @@
       "totalAmount": 1250000,
       "status": 4,
       "createdAt": "01/12/2026, 10:30:00"
+    },
+    {
+      "id": "ord1796814222710",
+      "userId": "u1796784763873",
+      "customerName": "Lê Hoàng Minh",
+      "phone": "0963706031",
+      "address": "can tho",
+      "items": [
+        {
+          "productId": "p5",
+          "name": "Bộ Muỗng Vá Silicone Dủ Phát 5 Món",
+          "price": 99000,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 129000,
+      "status": 3,
+      "createdAt": "18:03:42 9/12/2026"
     }
   ]
 }

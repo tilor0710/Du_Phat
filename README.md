@@ -7,7 +7,7 @@
    ```bash
    npm install
    ```
-3. Chạy JSON Server (Terminal 1):
+3. Chạy API Express/SQLite (Terminal 1):
    ```bash
    npm run api
    ```
@@ -21,7 +21,8 @@
 - `src/components/common/`: thẻ sản phẩm và thông báo Toast.
 - `src/views/`: trang mua sắm, tài khoản và đơn hàng; `src/views/admin/` chứa trang quản trị.
 - `src/config/`: cấu hình API, trạng thái giỏ hàng và tiện ích dùng chung.
-- API JSON Server chạy tại `http://localhost:3000`; khởi động API trước giao diện.
+- API Express chạy tại `http://localhost:3001/api`; lần đầu khởi động, dữ liệu mẫu trong `db.json` được import vào SQLite tại `data/ecommerce.sqlite`.
+- `npm run api:json` chỉ chạy JSON Server cũ trên cổng 3000 để tham khảo dữ liệu; giao diện hiện dùng API Express.
 
 Sản phẩm công khai chỉ lấy trạng thái `ACTIVE`. Đơn hàng của khách được giới hạn theo `userId`; tài khoản mẫu `khach2` đang bị khoá để kiểm tra luồng đăng nhập.
 

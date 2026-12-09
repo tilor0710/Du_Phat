@@ -1,4 +1,4 @@
-export const API_URL = 'http://localhost:3000'
+export const API_URL = 'http://localhost:3001/api'
 
 export const ORDER_STATUS = {
   0: { text: 'Chờ xác nhận', badge: 'bg-warning text-dark' },
@@ -15,10 +15,13 @@ export const CookieHelper = {
     document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/`
   },
   get(name) {
-    return document.cookie.split('; ').reduce((acc, item) => {
-      const [k, v] = item.split('=')
-      return k === name ? decodeURIComponent(v) : acc
-    }, '')
+    const cookie = document.cookie.split('; ').find((item) => item.startsWith(`${name}=`))
+    if (!cookie) return ''
+    try {
+      return decodeURIComponent(cookie.slice(name.length + 1))
+    } catch {
+      return ''
+    }
   },
   remove(name) {
     document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`

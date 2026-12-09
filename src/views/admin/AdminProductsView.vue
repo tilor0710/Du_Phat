@@ -1,6 +1,6 @@
 <script setup>
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
-import { API_URL, PRODUCT_CATEGORIES, formatCurrency, requestJson } from '../../config/constants.js'
+import { API_URL, CookieHelper, PRODUCT_CATEGORIES, formatCurrency, requestJson } from '../../config/constants.js'
 import { notify } from '../../config/store.js'
 import { getStockQuantity, validateProduct } from '../../config/productUtils.js'
 
@@ -45,9 +45,11 @@ watch([searchQuery, categoryFilter, statusFilter, minPrice, maxPrice, sortDirect
 const loadProducts = async () => {
   loading.value = true
   try {
+    const userId = CookieHelper.get('userId')
+    if (!userId) throw new Error('Phiên đăng nhập không hợp lệ.')
     const [allProducts, orders] = await Promise.all([
       requestJson(`${API_URL}/products`),
-      requestJson(`${API_URL}/orders`)
+      requestJson(`${API_URL}/orders?userId=${encodeURIComponent(userId)}`)
     ])
     products.value = allProducts.sort((a, b) => Number(a.price) - Number(b.price))
     purchasedProductIds.value = new Set(orders.flatMap((order) => (order.items || []).map((item) => String(item.productId))))
@@ -114,7 +116,9 @@ const saveProduct = async () => {
 const deleteProduct = async (product) => {
   if (!window.confirm(`Bạn có chắc muốn xoá sản phẩm "${product.name}"?`)) return
   try {
-    const orders = await requestJson(`${API_URL}/orders`)
+    const userId = CookieHelper.get('userId')
+    if (!userId) throw new Error('Phiên đăng nhập không hợp lệ.')
+    const orders = await requestJson(`${API_URL}/orders?userId=${encodeURIComponent(userId)}`)
     const hasBeenOrdered = orders.some((order) => (order.items || []).some((item) => String(item.productId) === String(product.id)))
     if (hasBeenOrdered) {
       purchasedProductIds.value.add(String(product.id))

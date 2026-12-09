@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
-import { API_URL, formatCurrency, requestJson } from '../../config/constants.js'
+import { API_URL, CookieHelper, formatCurrency, requestJson } from '../../config/constants.js'
 import { notify } from '../../config/store.js'
 
 const orders = ref([])
@@ -18,8 +18,10 @@ const stats = computed(() => [
 
 onMounted(async () => {
   try {
+    const userId = CookieHelper.get('userId')
+    if (!userId) throw new Error('Phiên đăng nhập không hợp lệ.')
     const [orderData, productData, userData] = await Promise.all([
-      requestJson(`${API_URL}/orders`),
+      requestJson(`${API_URL}/orders?userId=${encodeURIComponent(userId)}`),
       requestJson(`${API_URL}/products`),
       requestJson(`${API_URL}/users?role=USER`)
     ])
