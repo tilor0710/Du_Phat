@@ -1,0 +1,634 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "username": "admin",
+      "password": "123",
+      "fullName": "Quản trị viên Dủ Phát",
+      "role": "ADMIN",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "u2",
+      "username": "khach1",
+      "password": "123",
+      "fullName": "Nguyễn Văn An",
+      "role": "USER",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "u3",
+      "username": "khach2",
+      "password": "123",
+      "fullName": "Trần Thị Bình",
+      "role": "USER",
+      "status": "LOCKED"
+    },
+    {
+      "id": "u1796784763873",
+      "fullName": "Lê Hoàng Minh",
+      "username": "test123",
+      "password": "123",
+      "role": "USER",
+      "status": "ACTIVE"
+    }
+  ],
+  "products": [
+    {
+      "id": "p1",
+      "name": "Nồi Cơm Điện Tử Dủ Phát DP-18L",
+      "category": "Thiết bị nhà bếp",
+      "price": 1250000,
+      "image": "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=500&q=80",
+      "description": "Nồi cơm điện tử Dủ Phát DP-18L có dung tích 1,8 lít, phù hợp bữa ăn gia đình hằng ngày. Lòng nồi phủ chống dính Ceramic 5 lớp giúp cơm ít bám dính và dễ vệ sinh. Chế độ giữ ấm duy trì độ nóng của cơm tối đa 24 giờ.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Mã sản phẩm": "DP-18L",
+        "Dung tích": "1,8 lít",
+        "Lòng nồi": "Phủ chống dính Ceramic 5 lớp",
+        "Tính năng": "Nấu cơm, giữ ấm tối đa 24 giờ",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Dung tích phù hợp cho bữa ăn gia đình",
+        "Lớp phủ chống dính hỗ trợ lấy cơm và vệ sinh",
+        "Chế độ giữ ấm tiện dụng sau khi nấu"
+      ],
+      "status": "ACTIVE",
+      "code": "p1",
+      "stockQuantity": 20
+    },
+    {
+      "id": "p2",
+      "name": "Bộ Nồi Inox 304 Đáy Từ 5 Món Dủ Phát",
+      "category": "Dụng cụ nấu nướng",
+      "price": 1890000,
+      "image": "https://images.unsplash.com/photo-1584990347449-a2d4c2c044c9?w=500&q=80",
+      "description": "Bộ nồi Dủ Phát gồm 5 món bằng inox 304, dùng để luộc, nấu canh và chế biến nhiều món ăn gia đình. Đáy nồi tương thích với bếp từ và hỗ trợ truyền nhiệt đều. Bề mặt inox dễ lau rửa sau khi sử dụng.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Số món": "5 món",
+        "Chất liệu": "Inox 304",
+        "Đáy nồi": "Đáy từ",
+        "Loại bếp": "Tương thích bếp từ",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Bộ 5 món phục vụ nhiều nhu cầu nấu nướng",
+        "Đáy từ dùng được trên bếp từ",
+        "Bề mặt inox dễ vệ sinh"
+      ],
+      "status": "ACTIVE",
+      "code": "p2",
+      "stockQuantity": 21
+    },
+    {
+      "id": "p3",
+      "name": "Máy Xay Sinh Tố Đa Năng Dủ Phát Pro",
+      "category": "Thiết bị nhà bếp",
+      "price": 850000,
+      "image": "https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=500&q=80",
+      "description": "Máy xay Dủ Phát Pro có cối thủy tinh dung tích 1,5 lít, phù hợp xay sinh tố và sơ chế nguyên liệu. Cụm dao 6 cánh bằng thép không gỉ hỗ trợ xay nhuyễn thực phẩm. Cối trong suốt giúp quan sát nguyên liệu trong quá trình sử dụng.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Dung tích cối": "1,5 lít",
+        "Chất liệu cối": "Thủy tinh chịu lực",
+        "Lưỡi dao": "Thép không gỉ, 6 cánh",
+        "Công dụng": "Xay sinh tố và sơ chế thực phẩm",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Cối thủy tinh dễ quan sát và vệ sinh",
+        "Lưỡi dao 6 cánh bằng thép không gỉ",
+        "Dùng cho đồ uống và nguyên liệu nhà bếp"
+      ],
+      "status": "ACTIVE",
+      "code": "p3",
+      "stockQuantity": 22
+    },
+    {
+      "id": "p4",
+      "name": "Chảo Chống Dính Đá Hoa Cương (Ngừng bán)",
+      "category": "Dụng cụ nấu nướng",
+      "price": 320000,
+      "image": "https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?w=500&q=80",
+      "description": "Chảo chống dính đá hoa cương dùng để chiên, xào và áp chảo trong bữa ăn gia đình. Bề mặt chống dính hỗ trợ hạn chế thực phẩm bám vào chảo và giúp vệ sinh thuận tiện hơn. Sản phẩm hiện đã ngừng kinh doanh nên không thể đặt mua.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Loại sản phẩm": "Chảo chống dính",
+        "Bề mặt": "Phủ chống dính vân đá hoa cương",
+        "Công dụng": "Chiên, xào, áp chảo",
+        "Trạng thái kinh doanh": "Ngừng bán",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Bề mặt chống dính hỗ trợ chế biến món ăn",
+        "Thiết kế dùng cho các thao tác chiên và xào",
+        "Sản phẩm hiện không còn được bán"
+      ],
+      "status": "INACTIVE",
+      "code": "p4",
+      "stockQuantity": 23
+    },
+    {
+      "id": "p5",
+      "code": "p5",
+      "name": "Bộ Muỗng Vá Silicone Dủ Phát 5 Món",
+      "category": "Dụng cụ nấu nướng",
+      "price": 99000,
+      "stockQuantity": 100,
+      "image": "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500&q=80",
+      "description": "Bộ 5 muỗng vá silicone Dủ Phát gồm các dụng cụ cơ bản để đảo, múc và phục vụ món ăn. Chất liệu silicone chịu nhiệt, bề mặt mềm giúp hạn chế làm xước lớp chống dính khi thao tác nhẹ nhàng. Dụng cụ có thể rửa sạch sau khi dùng.",
+      "status": "ACTIVE",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Số món": "5 món",
+        "Chất liệu": "Silicone chịu nhiệt",
+        "Công dụng": "Đảo, múc và phục vụ thức ăn",
+        "Phù hợp": "Nồi và chảo chống dính",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Bộ dụng cụ phục vụ nhiều thao tác nấu ăn",
+        "Đầu silicone mềm, phù hợp với bề mặt chống dính",
+        "Dễ rửa sạch sau khi sử dụng"
+      ]
+    },
+    {
+      "id": "p6",
+      "name": "Bộ Khăn Lau Bếp Cotton Dủ Phát 6 Chiếc",
+      "category": "Đồ dùng gia đình",
+      "price": 129000,
+      "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500&q=80",
+      "description": "Bộ 6 khăn cotton Dủ Phát dành cho các công việc lau bếp, lau tay và vệ sinh bề mặt. Chất liệu cotton mềm, thấm hút tốt và có thể giặt để tái sử dụng. Nhiều khăn trong một bộ giúp thay đổi thuận tiện trong sinh hoạt hằng ngày.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Số lượng": "6 chiếc",
+        "Chất liệu": "Cotton",
+        "Công dụng": "Lau bếp, lau tay và bề mặt",
+        "Vệ sinh": "Có thể giặt và tái sử dụng",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Chất liệu mềm, thấm hút tốt",
+        "Bộ 6 chiếc tiện thay phiên sử dụng",
+        "Có thể giặt để sử dụng nhiều lần"
+      ],
+      "status": "ACTIVE",
+      "code": "p6",
+      "stockQuantity": 25
+    },
+    {
+      "id": "p7",
+      "name": "Bình Giữ Nhiệt Dủ Phát 500ml",
+      "category": "Đồ dùng bàn ăn",
+      "price": 159000,
+      "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500&q=80",
+      "description": "Bình giữ nhiệt Dủ Phát dung tích 500 ml phù hợp mang theo khi đi học, đi làm hoặc dã ngoại. Nắp đậy kín giúp hạn chế rò rỉ khi vận chuyển đúng cách. Thân bình gọn nhẹ, dễ cầm và cất trong túi xách.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Dung tích": "500 ml",
+        "Tính năng": "Giữ nóng và giữ lạnh",
+        "Nắp bình": "Nắp kín",
+        "Công dụng": "Mang theo đồ uống",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Dung tích 500 ml tiện mang theo",
+        "Thiết kế gọn nhẹ cho sinh hoạt hằng ngày",
+        "Nắp kín, thuận tiện khi di chuyển"
+      ],
+      "status": "ACTIVE",
+      "code": "p7",
+      "stockQuantity": 26
+    },
+    {
+      "id": "p8",
+      "name": "Kệ Để Đồ Phòng Tắm Dủ Phát",
+      "category": "Đồ dùng phòng tắm",
+      "price": 189000,
+      "image": "https://images.unsplash.com/photo-1620626011761-996317b8d101?w=500&q=80",
+      "description": "Kệ nhiều tầng Dủ Phát giúp sắp xếp chai lọ, đồ chăm sóc cá nhân và vật dụng phòng tắm. Thiết kế tận dụng không gian theo chiều cao để khu vực lavabo gọn gàng hơn. Lau khô kệ định kỳ để giữ sản phẩm sạch sẽ.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Loại sản phẩm": "Kệ để đồ nhiều tầng",
+        "Vị trí sử dụng": "Phòng tắm hoặc khu vực lavabo",
+        "Công dụng": "Sắp xếp chai lọ và vật dụng cá nhân",
+        "Vệ sinh": "Lau bằng khăn mềm",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Nhiều tầng để phân loại vật dụng",
+        "Tận dụng không gian theo chiều cao",
+        "Phù hợp sắp xếp đồ dùng phòng tắm"
+      ],
+      "status": "ACTIVE",
+      "code": "p8",
+      "stockQuantity": 27
+    },
+    {
+      "id": "p9",
+      "name": "Đèn Ngủ LED Cảm Ứng Dủ Phát",
+      "category": "Đèn & thiết bị chiếu sáng",
+      "price": 229000,
+      "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500&q=80",
+      "description": "Đèn ngủ LED cảm ứng Dủ Phát cung cấp ánh sáng dịu cho phòng ngủ, bàn đầu giường hoặc góc đọc sách. Thiết kế nhỏ gọn, thao tác cảm ứng thuận tiện khi bật và tắt đèn vào buổi tối. Đặt đèn trên bề mặt phẳng, khô ráo.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Nguồn sáng": "LED",
+        "Điều khiển": "Cảm ứng",
+        "Ánh sáng": "Dịu, dùng trong không gian nghỉ ngơi",
+        "Vị trí sử dụng": "Phòng ngủ hoặc bàn đầu giường",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Điều khiển cảm ứng dễ thao tác",
+        "Ánh sáng dịu phù hợp buổi tối",
+        "Kiểu dáng nhỏ gọn, dễ bố trí"
+      ],
+      "status": "ACTIVE",
+      "code": "p9",
+      "stockQuantity": 28
+    },
+    {
+      "id": "p10",
+      "name": "Bộ Dao Nhà Bếp Dủ Phát 5 Món",
+      "category": "Dụng cụ nấu nướng",
+      "price": 279000,
+      "image": "https://images.unsplash.com/photo-1593618998160-e34014e67546?w=500&q=80",
+      "description": "Bộ dao nhà bếp Dủ Phát gồm 5 món phục vụ các bước sơ chế nguyên liệu như cắt, thái và gọt. Lưỡi dao bằng thép không gỉ, tay cầm thiết kế để cầm nắm thuận tiện. Rửa sạch, lau khô và cất nơi an toàn sau khi sử dụng.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Số món": "5 món",
+        "Chất liệu lưỡi": "Thép không gỉ",
+        "Công dụng": "Cắt, thái và sơ chế thực phẩm",
+        "Bảo quản": "Lau khô và cất nơi an toàn",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Bộ 5 món phục vụ nhiều công việc sơ chế",
+        "Lưỡi thép không gỉ",
+        "Tay cầm thuận tiện khi thao tác"
+      ],
+      "status": "ACTIVE",
+      "code": "p10",
+      "stockQuantity": 29
+    },
+    {
+      "id": "p11",
+      "name": "Bộ Hộp Đựng Thực Phẩm Dủ Phát 10 Món",
+      "category": "Đồ dùng bàn ăn",
+      "price": 329000,
+      "image": "https://images.unsplash.com/photo-1603199506016-b9a594b593c0?w=500&q=80",
+      "description": "Bộ hộp đựng thực phẩm Dủ Phát gồm 10 món với nhiều kích thước, giúp chia phần và sắp xếp đồ ăn trong tủ lạnh hoặc tủ bếp. Nắp đậy hỗ trợ bảo quản gọn gàng, hạn chế thức ăn tiếp xúc với môi trường bên ngoài. Chọn hộp phù hợp với lượng thực phẩm trước khi sử dụng.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Số món": "10 món",
+        "Kích thước": "Nhiều kích thước",
+        "Công dụng": "Đựng và sắp xếp thực phẩm",
+        "Nắp hộp": "Nắp đậy kín",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Nhiều kích thước cho các loại thực phẩm khác nhau",
+        "Giúp sắp xếp gọn trong tủ bếp và tủ lạnh",
+        "Nắp đậy tiện bảo quản"
+      ],
+      "status": "ACTIVE",
+      "code": "p11",
+      "stockQuantity": 30
+    },
+    {
+      "id": "p12",
+      "name": "Cây Lau Nhà Tự Vắt Dủ Phát",
+      "category": "Dụng cụ vệ sinh",
+      "price": 389000,
+      "image": "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=500&q=80",
+      "description": "Cây lau nhà tự vắt Dủ Phát giúp lau sàn và vắt bông lau mà không cần tiếp xúc trực tiếp với nước bẩn. Bộ lau phù hợp vệ sinh các bề mặt sàn thông dụng trong gia đình. Giặt sạch và phơi khô bông lau sau mỗi lần sử dụng.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Loại sản phẩm": "Cây lau nhà tự vắt",
+        "Công dụng": "Lau sàn nhà",
+        "Cơ chế": "Vắt nước tại bộ phận vắt đi kèm",
+        "Vệ sinh": "Giặt sạch và phơi khô bông lau",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Cơ chế tự vắt hỗ trợ giảm thao tác bằng tay",
+        "Dùng vệ sinh sàn trong không gian gia đình",
+        "Bông lau có thể giặt và phơi khô"
+      ],
+      "status": "ACTIVE",
+      "code": "p12",
+      "stockQuantity": 20
+    },
+    {
+      "id": "p13",
+      "name": "Bàn Ủi Khô Dủ Phát Compact",
+      "category": "Đồ điện gia dụng",
+      "price": 459000,
+      "image": "https://images.unsplash.com/photo-1489274495757-95c7c837b101?w=500&q=80",
+      "description": "Bàn ủi khô Dủ Phát Compact có thiết kế gọn, phù hợp làm phẳng quần áo trong sinh hoạt gia đình. Bàn ủi sử dụng mặt đế gia nhiệt khô, không cần châm nước. Rút điện và chờ mặt đế nguội trước khi cất giữ.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Loại bàn ủi": "Bàn ủi khô",
+        "Thiết kế": "Nhỏ gọn",
+        "Công dụng": "Làm phẳng quần áo",
+        "Lưu ý": "Rút điện và để nguội trước khi cất",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Không cần châm nước khi sử dụng",
+        "Kích thước gọn, thuận tiện cất giữ",
+        "Phù hợp nhu cầu ủi quần áo gia đình"
+      ],
+      "status": "ACTIVE",
+      "code": "p13",
+      "stockQuantity": 21
+    },
+    {
+      "id": "p14",
+      "name": "Quạt Để Bàn Dủ Phát 2 Tốc Độ",
+      "category": "Đồ điện gia dụng",
+      "price": 529000,
+      "image": "https://images.unsplash.com/photo-1618941716939-553df3c6c278?w=500&q=80",
+      "description": "Quạt để bàn Dủ Phát có hai mức gió để điều chỉnh theo nhu cầu làm mát cá nhân. Kích thước gọn phù hợp đặt trên bàn làm việc hoặc bàn học. Đặt quạt trên mặt phẳng chắc chắn và vệ sinh lồng quạt khi đã ngắt điện.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Loại sản phẩm": "Quạt để bàn",
+        "Mức gió": "2 tốc độ",
+        "Vị trí sử dụng": "Bàn làm việc hoặc bàn học",
+        "Lưu ý": "Ngắt điện trước khi vệ sinh",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Hai mức gió dễ điều chỉnh",
+        "Thiết kế để bàn gọn nhẹ",
+        "Phù hợp làm mát không gian cá nhân"
+      ],
+      "status": "ACTIVE",
+      "code": "p14",
+      "stockQuantity": 22
+    },
+    {
+      "id": "p15",
+      "name": "Máy Sấy Tóc Dủ Phát HomeCare",
+      "category": "Thiết bị chăm sóc cá nhân",
+      "price": 629000,
+      "image": "https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=500&q=80",
+      "description": "Máy sấy tóc Dủ Phát HomeCare hỗ trợ làm khô tóc sau khi gội và tạo kiểu cơ bản tại nhà. Máy có chế độ sấy để lựa chọn theo nhu cầu sử dụng. Giữ khoảng cách phù hợp với tóc và ngắt điện sau khi dùng.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Dòng sản phẩm": "HomeCare",
+        "Loại thiết bị": "Máy sấy tóc",
+        "Công dụng": "Làm khô tóc và tạo kiểu cơ bản",
+        "Lưu ý": "Ngắt điện sau khi sử dụng",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Dùng làm khô tóc tại nhà",
+        "Có chế độ sấy để lựa chọn",
+        "Thiết kế tiện dụng cho chăm sóc cá nhân"
+      ],
+      "status": "ACTIVE",
+      "code": "p15",
+      "stockQuantity": 23
+    },
+    {
+      "id": "p16",
+      "name": "Ấm Đun Siêu Tốc Dủ Phát 1.8L",
+      "category": "Thiết bị nhà bếp",
+      "price": 729000,
+      "image": "https://images.unsplash.com/photo-1594213114663-d94db9b1716a?w=500&q=80",
+      "description": "Ấm đun siêu tốc Dủ Phát có dung tích 1,8 lít, đáp ứng nhu cầu đun nước cho gia đình. Lòng ấm dùng để đun nước uống và pha chế đồ uống nóng. Đặt ấm trên đế khô ráo, không đun khi ấm không có nước.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Dung tích": "1,8 lít",
+        "Loại thiết bị": "Ấm đun siêu tốc",
+        "Công dụng": "Đun nước",
+        "Lưu ý": "Không đun khi ấm không có nước",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Dung tích 1,8 lít cho nhu cầu gia đình",
+        "Sử dụng để đun nước uống",
+        "Thiết kế tiện đặt trên bàn bếp"
+      ],
+      "status": "ACTIVE",
+      "code": "p16",
+      "stockQuantity": 24
+    },
+    {
+      "id": "p17",
+      "name": "Chảo Inox 3 Lớp Dủ Phát 26cm",
+      "category": "Dụng cụ nấu nướng",
+      "price": 829000,
+      "image": "https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?w=500&q=80",
+      "description": "Chảo inox Dủ Phát đường kính 26 cm với cấu tạo 3 lớp, phù hợp chế biến món chiên, xào và áp chảo. Kích thước chảo đáp ứng nhu cầu nấu ăn hằng ngày cho gia đình. Làm sạch chảo bằng dụng cụ mềm để giữ bề mặt sử dụng lâu bền.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Đường kính": "26 cm",
+        "Cấu tạo": "Inox 3 lớp",
+        "Công dụng": "Chiên, xào và áp chảo",
+        "Vệ sinh": "Dùng dụng cụ mềm để làm sạch",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Cấu tạo inox 3 lớp",
+        "Đường kính 26 cm dễ thao tác",
+        "Dùng cho nhiều cách chế biến trên bếp"
+      ],
+      "status": "ACTIVE",
+      "code": "p17",
+      "stockQuantity": 25
+    },
+    {
+      "id": "p18",
+      "name": "Máy Xay Cầm Tay Dủ Phát 2 Tốc Độ",
+      "category": "Thiết bị nhà bếp",
+      "price": 949000,
+      "image": "https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=500&q=80",
+      "description": "Máy xay cầm tay Dủ Phát có hai tốc độ để lựa chọn khi xay hoặc trộn nguyên liệu. Dáng cầm tay giúp thao tác trực tiếp trong cối phù hợp với món ăn. Vệ sinh đầu xay theo hướng dẫn và tránh để phần thân máy tiếp xúc với nước.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Loại thiết bị": "Máy xay cầm tay",
+        "Tốc độ": "2 mức",
+        "Công dụng": "Xay và trộn nguyên liệu",
+        "Lưu ý": "Không nhúng thân máy vào nước",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Hai tốc độ phục vụ nhu cầu xay khác nhau",
+        "Thiết kế cầm tay dễ điều khiển",
+        "Phù hợp sơ chế nguyên liệu trong bếp"
+      ],
+      "status": "ACTIVE",
+      "code": "p18",
+      "stockQuantity": 26
+    },
+    {
+      "id": "p19",
+      "name": "Nồi Áp Suất Dủ Phát 5L",
+      "category": "Thiết bị nhà bếp",
+      "price": 1090000,
+      "image": "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=500&q=80",
+      "description": "Nồi áp suất Dủ Phát dung tích 5 lít giúp chế biến các món hầm và món cần thời gian nấu dài. Dung tích phù hợp chuẩn bị khẩu phần cho gia đình. Đọc kỹ hướng dẫn an toàn, không mở nắp khi nồi còn áp suất và vệ sinh van sau khi dùng.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Dung tích": "5 lít",
+        "Loại sản phẩm": "Nồi áp suất",
+        "Công dụng": "Nấu món hầm và món cần nấu lâu",
+        "Lưu ý": "Không mở nắp khi nồi còn áp suất",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Dung tích 5 lít cho khẩu phần gia đình",
+        "Hỗ trợ chế biến món hầm",
+        "Cần tuân thủ hướng dẫn an toàn khi sử dụng"
+      ],
+      "status": "ACTIVE",
+      "code": "p19",
+      "stockQuantity": 27
+    },
+    {
+      "id": "p20",
+      "name": "Máy Lọc Nước Mini Dủ Phát",
+      "category": "Thiết bị lọc nước",
+      "price": 1290000,
+      "image": "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=500&q=80",
+      "description": "Máy lọc nước mini Dủ Phát có kiểu dáng gọn, phù hợp bố trí tại khu vực bếp. Thiết bị hỗ trợ xử lý nước theo cấu hình của sản phẩm; hãy đọc hướng dẫn lắp đặt, thay lõi và nguồn nước đầu vào trước khi sử dụng. Liên hệ trung tâm hỗ trợ để được tư vấn cấu hình phù hợp.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Loại thiết bị": "Máy lọc nước mini",
+        "Vị trí lắp đặt": "Khu vực bếp",
+        "Chức năng": "Lọc nước theo cấu hình thiết bị",
+        "Bảo trì": "Thay lõi theo hướng dẫn sản phẩm",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Kiểu dáng gọn cho không gian bếp",
+        "Hỗ trợ lọc nước theo cấu hình của thiết bị",
+        "Có hướng dẫn lắp đặt và bảo trì"
+      ],
+      "status": "ACTIVE",
+      "code": "p20",
+      "stockQuantity": 28
+    },
+    {
+      "id": "p21",
+      "name": "Máy Hút Bụi Cầm Tay Dủ Phát",
+      "category": "Đồ điện gia dụng",
+      "price": 1490000,
+      "image": "https://images.unsplash.com/photo-1558317374-067fb5f30001?w=500&q=80",
+      "description": "Máy hút bụi cầm tay Dủ Phát có kích thước gọn để làm sạch bụi ở các khu vực nhỏ như bàn, kệ và góc phòng. Thiết kế cầm tay giúp di chuyển linh hoạt giữa các vị trí. Làm sạch hộp chứa bụi và đầu hút sau khi ngắt thiết bị.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Loại thiết bị": "Máy hút bụi cầm tay",
+        "Công dụng": "Làm sạch bụi ở khu vực nhỏ",
+        "Thiết kế": "Cầm tay, gọn nhẹ",
+        "Vệ sinh": "Làm sạch hộp bụi sau khi ngắt máy",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Dễ di chuyển khi vệ sinh",
+        "Phù hợp bàn, kệ và các góc nhỏ",
+        "Hộp bụi có thể vệ sinh định kỳ"
+      ],
+      "status": "ACTIVE",
+      "code": "p21",
+      "stockQuantity": 29
+    },
+    {
+      "id": "p22",
+      "name": "Máy Lọc Không Khí Dủ Phát AirCare",
+      "category": "Thiết bị lọc không khí",
+      "price": 1790000,
+      "image": "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&q=80",
+      "description": "Máy lọc không khí Dủ Phát AirCare được thiết kế cho không gian sinh hoạt trong nhà. Thiết bị hỗ trợ lọc không khí theo bộ lọc tương thích; hiệu quả sử dụng phụ thuộc diện tích phòng và điều kiện môi trường. Vệ sinh hoặc thay bộ lọc theo hướng dẫn của nhà sản xuất.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Dòng sản phẩm": "AirCare",
+        "Loại thiết bị": "Máy lọc không khí",
+        "Vị trí sử dụng": "Không gian sinh hoạt trong nhà",
+        "Bảo trì": "Vệ sinh hoặc thay bộ lọc theo hướng dẫn",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Thiết kế gọn cho không gian trong nhà",
+        "Sử dụng bộ lọc tương thích của thiết bị",
+        "Cần bảo trì định kỳ theo hướng dẫn"
+      ],
+      "status": "ACTIVE",
+      "code": "p22",
+      "stockQuantity": 30
+    },
+    {
+      "id": "p23",
+      "name": "Bếp Từ Đơn Dủ Phát 2000W",
+      "category": "Thiết bị nhà bếp",
+      "price": 2090000,
+      "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=500&q=80",
+      "description": "Bếp từ đơn Dủ Phát công suất 2000 W dùng cho một nồi có đáy tương thích bếp từ. Thiết kế nhỏ gọn phù hợp căn bếp gia đình hoặc không gian nấu phụ. Không đặt vật dụng kim loại không phù hợp lên mặt bếp và để thiết bị nguội trước khi vệ sinh.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Loại bếp": "Bếp từ đơn",
+        "Công suất": "2000 W",
+        "Nồi sử dụng": "Nồi có đáy tương thích bếp từ",
+        "Lưu ý": "Để mặt bếp nguội trước khi vệ sinh",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Công suất 2000 W",
+        "Thiết kế đơn gọn cho không gian bếp",
+        "Dùng với nồi có đáy tương thích bếp từ"
+      ],
+      "status": "ACTIVE",
+      "code": "p23",
+      "stockQuantity": 20
+    },
+    {
+      "id": "p24",
+      "name": "Máy Lọc Nước RO Dủ Phát 8 Lõi",
+      "category": "Thiết bị lọc nước",
+      "price": 2690000,
+      "image": "https://images.unsplash.com/photo-1523362628745-0c100150b504?w=500&q=80",
+      "description": "Máy lọc nước RO Dủ Phát gồm 8 lõi lọc, thiết kế cho nhu cầu sử dụng nước trong gia đình. Thời điểm thay lõi và chất lượng nước đầu ra phụ thuộc nguồn nước đầu vào cũng như lịch bảo trì. Khuyến nghị lắp đặt và kiểm tra định kỳ bởi kỹ thuật viên.",
+      "specifications": {
+        "Thương hiệu": "Dủ Phát",
+        "Công nghệ": "RO",
+        "Số lõi": "8 lõi",
+        "Vị trí sử dụng": "Gia đình",
+        "Bảo trì": "Kiểm tra và thay lõi theo hướng dẫn",
+        "Bảo hành": "24 tháng"
+      },
+      "features": [
+        "Cấu hình 8 lõi lọc",
+        "Thiết kế hướng đến nhu cầu gia đình",
+        "Cần bảo trì định kỳ để duy trì hoạt động"
+      ],
+      "status": "ACTIVE",
+      "code": "p24",
+      "stockQuantity": 21
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord101",
+      "userId": "u2",
+      "customerName": "Nguyễn Văn An",
+      "phone": "0909123456",
+      "address": "123 Đường 3/2, Ninh Kiều, Cần Thơ",
+      "items": [
+        {
+          "productId": "p1",
+          "name": "Nồi Cơm Điện Tử Dủ Phát DP-18L",
+          "price": 1250000,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 1250000,
+      "status": 4,
+      "createdAt": "01/12/2026, 10:30:00"
+    }
+  ]
+}
