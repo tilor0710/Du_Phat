@@ -13,9 +13,8 @@ a { color: inherit; }
 .page-content { width: 100%; max-width: 1440px; margin: 0 auto; padding: 2rem 1.5rem 3.5rem; flex: 1; }
 .topbar { background: var(--accent); color: #fff; padding: .45rem 1rem; font-size: .82rem; font-weight: 600; }
 .site-navbar { background: var(--navy); box-shadow: 0 8px 22px #12264224; z-index: 20; }
-.brand-lockup { display: flex; align-items: center; gap: .65rem; font-size: 1.2rem; font-weight: 900; letter-spacing: .05em; line-height: 1; }
-.brand-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; color: var(--navy); background: #fff; font-size: 1.35rem; }
-.brand-lockup small { display: block; font-size: .52rem; letter-spacing: .12em; margin-top: .35rem; color: #d7e3f2; }
+.brand-lockup { display: flex; align-items: center; }
+.brand-logo { display: block; width: 132px; height: 60px; border-radius: 8px; object-fit: cover; }
 .header-search { position: relative; min-width: 190px; max-width: 300px; flex: 1; }
 .header-search input { border: 0; border-radius: 30px; padding: .65rem 2.8rem .65rem 1rem; }
 .header-search button { position: absolute; right: .3rem; top: .22rem; border: 0; background: transparent; color: var(--navy); padding: .4rem .65rem; }

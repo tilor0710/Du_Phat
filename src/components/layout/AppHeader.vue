@@ -21,8 +21,7 @@ const logout = () => {
     <nav class="navbar navbar-expand-lg navbar-dark site-navbar sticky-top">
       <div class="container">
         <router-link class="navbar-brand brand-lockup" to="/">
-          <span class="brand-icon"><i class="bi bi-house-heart-fill"></i></span>
-          <span>DỦ PHÁT<small>GIA DỤNG CHO NHÀ VIỆT</small></span>
+          <img class="brand-logo" src="/brand-logo.png" alt="Dủ Phát - Gia dụng cho nhà Việt">
         </router-link>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-label="Mở menu">
           <span class="navbar-toggler-icon"></span>
