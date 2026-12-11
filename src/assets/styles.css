@@ -25,9 +25,9 @@ a { color: inherit; }
 .btn-accent:hover { background: #ce6b16; border-color: #ce6b16; color: #fff; }
 .btn-cart, .btn-account { color: #fff; border: 1px solid #ffffff66; }
 .btn-cart:hover, .btn-account:hover { color: white; background: #ffffff19; }
-.btn-cart { overflow: visible; }
-.btn-cart::after { display: none; }
-.cart-count { position: absolute; top: -7px; right: -7px; background: var(--accent); color: #fff; min-width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: .7rem; font-weight: 700; }
+.btn.btn-cart { overflow: visible; }
+.btn.btn-cart::after { display: none; }
+.cart-count { position: absolute; z-index: 1; top: -7px; right: -7px; background: var(--accent); color: #fff; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px; display: grid; place-items: center; font-size: .7rem; font-weight: 700; line-height: 1; }
 .page-title { color: var(--navy); font-weight: 800; letter-spacing: -.025em; }
 .eyebrow { color: var(--accent); font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
 .surface-card, .product-card { border: 0; border-radius: 16px; background: #fff; box-shadow: 0 8px 30px #1e3a5f0c; }

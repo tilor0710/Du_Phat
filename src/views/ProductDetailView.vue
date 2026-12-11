@@ -1,7 +1,8 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
-import { API_URL, formatCurrency, requestJson } from '../config/constants.js'
+import { formatCurrency } from '../config/constants.js'
+import { getProductById, getProducts } from '../config/localDatabase.js'
 import { addToCart, notify } from '../config/store.js'
 import ProductCard from '../components/common/ProductCard.vue'
 
@@ -36,13 +37,12 @@ const specificationRows = computed(() => {
 
 onMounted(async () => {
   try {
-    const item = await requestJson(`${API_URL}/products/${encodeURIComponent(route.params.id)}`)
+    const item = getProductById(route.params.id)
     if (item?.status !== 'ACTIVE') return
     product.value = item
-    const all = await requestJson(`${API_URL}/products?status=ACTIVE`)
+    const all = getProducts({ status: 'ACTIVE' })
     related.value = all.filter((candidate) => candidate.category === item.category && candidate.id !== item.id).slice(0, 4)
   } catch (error) {
-    if (error.message.includes('(404)')) return
     notify('Không tải được thông tin sản phẩm.', 'danger')
   } finally {
     loading.value = false

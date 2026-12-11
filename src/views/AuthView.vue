@@ -1,7 +1,8 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { API_URL, CookieHelper, requestJson } from '../config/constants.js'
+import { CookieHelper } from '../config/constants.js'
+import { addUser, getUserByCredentials } from '../config/localDatabase.js'
 import { globalState, notify } from '../config/store.js'
 
 const route = useRoute()
@@ -14,10 +15,8 @@ const registerForm = reactive({ fullName: '', username: '', password: '' })
 const handleLogin = async () => {
   loading.value = true
   try {
-    const params = new URLSearchParams({ username: loginForm.username.trim(), password: loginForm.password })
-    const users = await requestJson(`${API_URL}/users?${params}`)
-    if (!users.length) return notify('Sai tên đăng nhập hoặc mật khẩu.', 'danger')
-    const user = users[0]
+    const user = getUserByCredentials(loginForm.username.trim(), loginForm.password)
+    if (!user) return notify('Sai tên đăng nhập hoặc mật khẩu.', 'danger')
     if (user.status === 'LOCKED') return notify('Tài khoản của bạn đã bị khoá. Vui lòng liên hệ hỗ trợ.', 'warning')
     CookieHelper.set('userId', user.id, 1)
     globalState.currentUser = user
@@ -25,7 +24,7 @@ const handleLogin = async () => {
     const destination = typeof route.query.redirect === 'string' ? route.query.redirect : user.role === 'ADMIN' ? '/admin/dashboard' : '/'
     router.push(destination)
   } catch (error) {
-    notify('Đăng nhập chưa thành công. Hãy kiểm tra kết nối API.', 'danger')
+    notify(error.message || 'Đăng nhập chưa thành công. Vui lòng thử lại.', 'danger')
   } finally {
     loading.value = false
   }
@@ -34,26 +33,16 @@ const handleLogin = async () => {
 const handleRegister = async () => {
   loading.value = true
   try {
-    const params = new URLSearchParams({ username: registerForm.username.trim() })
-    const users = await requestJson(`${API_URL}/users?${params}`)
-    if (users.length) return notify('Tên đăng nhập đã tồn tại.', 'warning')
-    await requestJson(`${API_URL}/users`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        id: `u${Date.now()}`,
-        fullName: registerForm.fullName.trim(),
-        username: registerForm.username.trim(),
-        password: registerForm.password,
-        role: 'USER',
-        status: 'ACTIVE'
-      })
+    addUser({
+      fullName: registerForm.fullName.trim(),
+      username: registerForm.username.trim(),
+      password: registerForm.password
     })
     notify('Đăng ký thành công. Mời bạn đăng nhập.')
     isLogin.value = true
     Object.assign(registerForm, { fullName: '', username: '', password: '' })
   } catch (error) {
-    notify('Không thể tạo tài khoản. Vui lòng thử lại.', 'danger')
+    notify(error.message || 'Không thể tạo tài khoản. Vui lòng thử lại.', 'danger')
   } finally {
     loading.value = false
   }

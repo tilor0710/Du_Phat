@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import { API_URL, requestJson } from '../../config/constants.js'
+import { getUsers, setUserStatus } from '../../config/localDatabase.js'
 import { notify } from '../../config/store.js'
 
 const users = ref([])
@@ -8,8 +8,7 @@ const loading = ref(true)
 const busyUserId = ref(null)
 const loadUsers = async () => {
   try {
-    const result = await requestJson(`${API_URL}/users?role=USER`)
-    users.value = result.filter((user) => user.role === 'USER')
+    users.value = getUsers({ role: 'USER' })
   } catch (error) {
     notify('Không tải được danh sách người dùng.', 'danger')
   } finally {
@@ -23,12 +22,7 @@ const toggleLock = async (user) => {
   busyUserId.value = user.id
   const nextStatus = user.status === 'ACTIVE' ? 'LOCKED' : 'ACTIVE'
   try {
-    await requestJson(`${API_URL}/users/${encodeURIComponent(user.id)}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status: nextStatus })
-    })
-    user.status = nextStatus
+    Object.assign(user, setUserStatus(user.id, nextStatus))
     notify(nextStatus === 'LOCKED' ? 'Đã khoá tài khoản.' : 'Đã mở khoá tài khoản.')
   } catch (error) {
     notify('Không thể thay đổi trạng thái tài khoản.', 'danger')

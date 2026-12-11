@@ -1,5 +1,3 @@
-export const API_URL = 'http://localhost:3001/api'
-
 export const ORDER_STATUS = {
   0: { text: 'Chờ xác nhận', badge: 'bg-warning text-dark' },
   1: { text: 'Đã xác nhận', badge: 'bg-info text-dark' },
@@ -44,11 +42,3 @@ export const PRODUCT_CATEGORIES = [
   'Thiết bị lọc nước',
   'Thiết bị lọc không khí'
 ]
-
-export const requestJson = async (url, options = {}) => {
-  const response = await fetch(url, options)
-  if (!response.ok) {
-    throw new Error(`Yêu cầu thất bại (${response.status}).`)
-  }
-  return response.status === 204 ? null : response.json()
-}

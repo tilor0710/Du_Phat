@@ -1,8 +1,9 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { API_URL, ORDER_STATUS, CookieHelper, formatCurrency, requestJson } from '../config/constants.js'
+import { ORDER_STATUS, CookieHelper, formatCurrency } from '../config/constants.js'
 import { notify } from '../config/store.js'
 import { canCancelUserOrder, canCompleteUserOrder, filterOrdersForUser, normalizeUserId } from '../config/orderUtils.js'
+import { cancelOrder, completeOrder, getOrders } from '../config/localDatabase.js'
 
 const orders = ref([])
 const loading = ref(true)
@@ -18,7 +19,7 @@ const loadOrders = async () => {
     return
   }
   try {
-    const data = await requestJson(`${API_URL}/orders?userId=${encodeURIComponent(userId)}`)
+    const data = getOrders(userId)
     if (!Array.isArray(data)) throw new Error('Dữ liệu đơn hàng không hợp lệ.')
     orders.value = filterOrdersForUser(data, userId).reverse()
   } catch (error) {
@@ -45,12 +46,9 @@ const patchStatus = async (order, status) => {
   if (status === -1 && !window.confirm('Bạn có chắc muốn huỷ đơn hàng này?')) return
   busyOrderId.value = order.id
   try {
-    const action = status === -1 ? 'cancel' : 'complete'
-    const updated = await requestJson(`${API_URL}/orders/${encodeURIComponent(order.id)}/${action}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userId })
-    })
+    const updated = status === -1
+      ? cancelOrder(order.id, userId)
+      : completeOrder(order.id, userId)
     Object.assign(order, updated)
     if (selectedOrder.value?.id === order.id) Object.assign(selectedOrder.value, updated)
     notify(status === -1 ? 'Đơn hàng đã được huỷ.' : 'Đã xác nhận nhận hàng. Cảm ơn bạn!')

@@ -1,9 +1,10 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { API_URL, CookieHelper, requestJson, formatCurrency } from '../config/constants.js'
+import { CookieHelper, formatCurrency } from '../config/constants.js'
 import { globalState, notify, saveCartToStorage } from '../config/store.js'
 import { validateCartStock } from '../config/productUtils.js'
+import { createOrder, getProducts } from '../config/localDatabase.js'
 
 const router = useRouter()
 const submitting = ref(false)
@@ -21,7 +22,7 @@ const updateQty = (item, value) => {
 onMounted(async () => {
   if (!globalState.cart.length) return
   try {
-    const products = await requestJson(`${API_URL}/products?status=ACTIVE`)
+    const products = getProducts({ status: 'ACTIVE' })
     const productMap = new Map(products.map((product) => [String(product.id), product]))
     globalState.cart = globalState.cart.flatMap((item) => {
       const product = productMap.get(String(item.productId))
@@ -64,36 +65,28 @@ const checkout = async () => {
   }
   submitting.value = true
   try {
-    const activeProducts = await requestJson(`${API_URL}/products?status=ACTIVE`)
+    const activeProducts = getProducts({ status: 'ACTIVE' })
     const stockErrors = validateCartStock(globalState.cart, activeProducts)
     if (stockErrors.length) {
       notify(stockErrors[0], 'warning')
       return
     }
-    const items = globalState.cart.map((item) => ({
-      productId: String(item.productId),
-      quantity: Number(item.quantity)
-    }))
-    await requestJson(`${API_URL}/orders`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Idempotency-Key': `checkout-${crypto.randomUUID()}`
-      },
-      body: JSON.stringify({
-        userId,
-        customerName: form.customerName.trim(),
-        phone: form.phone.trim(),
-        address: form.address.trim(),
-        items
-      })
+    createOrder({
+      userId,
+      customerName: form.customerName.trim(),
+      phone: form.phone.trim(),
+      address: form.address.trim(),
+      items: globalState.cart.map((item) => ({
+        productId: String(item.productId),
+        quantity: Number(item.quantity)
+      }))
     })
     globalState.cart = []
     saveCartToStorage()
     notify('Đặt hàng thành công! Đơn hàng đang chờ xác nhận.')
     router.push('/orders')
   } catch (error) {
-    notify('Đặt hàng chưa thành công. Vui lòng kiểm tra kết nối và thử lại.', 'danger')
+    notify(error.message || 'Đặt hàng chưa thành công. Vui lòng thử lại.', 'danger')
   } finally {
     submitting.value = false
   }

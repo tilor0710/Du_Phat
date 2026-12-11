@@ -1,32 +1,33 @@
-# Website Thương Mại Điện Tử Gia Dụng Dủ Phát (Vue 3 + Vite + Bootstrap 5)
+# Website Gia Dụng Dủ Phát
 
-## Hướng dẫn chạy dự án trên VS Code
+Ứng dụng Vue 3 + Vite. Không cần chạy backend hoặc API riêng.
 
-1. Giải nén và mở thư mục `du-phat` bằng VS Code.
-2. Mở Terminal (`Ctrl + ~`) và cài đặt các thư viện:
-   ```bash
-   npm install
-   ```
-3. Chạy API Express/SQLite (Terminal 1):
-   ```bash
-   npm run api
-   ```
-4. Chạy giao diện Vue Vite (Terminal 2):
-   ```bash
-   npm run dev
-   ```
+## Chạy dự án
 
-## Cấu trúc giao diện
-- `src/components/layout/`: header và footer dùng chung.
-- `src/components/common/`: thẻ sản phẩm và thông báo Toast.
-- `src/views/`: trang mua sắm, tài khoản và đơn hàng; `src/views/admin/` chứa trang quản trị.
-- `src/config/`: cấu hình API, trạng thái giỏ hàng và tiện ích dùng chung.
-- API Express chạy tại `http://localhost:3001/api`; lần đầu khởi động, dữ liệu mẫu trong `db.json` được import vào SQLite tại `data/ecommerce.sqlite`.
-- `npm run api:json` chỉ chạy JSON Server cũ trên cổng 3000 để tham khảo dữ liệu; giao diện hiện dùng API Express.
+```bash
+npm install
+npm run dev
+```
 
-Sản phẩm công khai chỉ lấy trạng thái `ACTIVE`. Đơn hàng của khách được giới hạn theo `userId`; tài khoản mẫu `khach2` đang bị khoá để kiểm tra luồng đăng nhập.
+Chạy kiểm tra:
+
+```bash
+npm test
+npm run build
+```
+
+## Lưu trữ dữ liệu
+
+- Dữ liệu ban đầu được nạp từ `db.json`.
+- Sau lần chạy đầu, sản phẩm, tài khoản và đơn hàng được lưu trong `localStorage` với khóa `duphat_database_v1`.
+- Giỏ hàng dùng khóa `duphat_cart`; cookie `userId` chỉ lưu ID tài khoản đang đăng nhập.
+- Thay đổi trên trình duyệt không ghi ngược vào `db.json`, không đồng bộ giữa thiết bị/trình duyệt.
+- Muốn khởi tạo lại dữ liệu mẫu, xoá `duphat_database_v1` trong DevTools > Application > Local Storage rồi tải lại trang. Giỏ hàng có thể xoá riêng bằng khóa `duphat_cart`.
+
+Đây là cách lưu phù hợp cho bản demo/chạy cục bộ. `localStorage` và cookie phía trình duyệt không cung cấp xác thực hay phân quyền an toàn cho môi trường triển khai thực tế.
 
 ## Tài khoản kiểm thử
+
 - **Admin:** `admin` / `123`
 - **User hoạt động:** `khach1` / `123`
 - **User bị khoá:** `khach2` / `123`

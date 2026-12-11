@@ -1,7 +1,8 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import { API_URL, ORDER_STATUS, CookieHelper, formatCurrency, requestJson } from '../../config/constants.js'
+import { ORDER_STATUS, CookieHelper, formatCurrency } from '../../config/constants.js'
 import { notify } from '../../config/store.js'
+import { advanceOrderStatus, cancelOrder, getOrders, getOrderById } from '../../config/localDatabase.js'
 
 const orders = ref([])
 const loading = ref(true)
@@ -9,9 +10,7 @@ const busyOrderId = ref(null)
 
 const loadOrders = async () => {
   try {
-    const userId = CookieHelper.get('userId')
-    if (!userId) throw new Error('Phiên đăng nhập không hợp lệ.')
-    orders.value = (await requestJson(`${API_URL}/orders?userId=${encodeURIComponent(userId)}`)).reverse()
+    orders.value = getOrders().reverse()
   } catch (error) {
     notify('Không tải được danh sách đơn hàng.', 'danger')
   } finally {
@@ -26,8 +25,8 @@ const updateStatus = async (order, nextStatus) => {
   try {
     const userId = CookieHelper.get('userId')
     if (!userId) throw new Error('Phiên đăng nhập không hợp lệ.')
-    const current = await requestJson(`${API_URL}/orders/${encodeURIComponent(order.id)}?userId=${encodeURIComponent(userId)}`)
-    const canCancel = nextStatus === -1 && current.status === 0
+    const current = getOrderById(order.id)
+    const canCancel = nextStatus === -1 && [0, 1].includes(current.status)
     const canAdvance = nextStatus === current.status + 1 && current.status >= 0 && current.status <= 2
     if (!canCancel && !canAdvance) {
       order.status = current.status
@@ -36,16 +35,8 @@ const updateStatus = async (order, nextStatus) => {
     }
     if (canCancel && !window.confirm(`Bạn có chắc muốn huỷ đơn hàng #${order.id}?`)) return
     const updated = nextStatus === -1
-      ? await requestJson(`${API_URL}/orders/${encodeURIComponent(order.id)}/cancel`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ userId })
-        })
-      : await requestJson(`${API_URL}/orders/${encodeURIComponent(order.id)}/status?userId=${encodeURIComponent(userId)}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ status: nextStatus })
-        })
+      ? cancelOrder(order.id, userId)
+      : advanceOrderStatus(order.id, userId, nextStatus)
     Object.assign(order, updated)
     notify(nextStatus === -1 ? 'Đã huỷ đơn hàng.' : `Đã cập nhật: ${ORDER_STATUS[nextStatus].text}.`)
   } catch (error) {
@@ -70,7 +61,7 @@ const updateStatus = async (order, nextStatus) => {
           <td><span class="badge" :class="ORDER_STATUS[order.status]?.badge">{{ ORDER_STATUS[order.status]?.text || 'Không xác định' }}</span></td>
           <td class="text-nowrap">
             <button v-if="order.status >= 0 && order.status <= 2" class="btn btn-sm btn-primary me-1" @click="updateStatus(order, order.status + 1)"><i class="bi bi-arrow-right me-1"></i>{{ ORDER_STATUS[order.status + 1].text }}</button>
-            <button v-if="order.status === 0" class="btn btn-sm btn-outline-danger" @click="updateStatus(order, -1)">Huỷ đơn</button>
+            <button v-if="order.status === 0 || order.status === 1" class="btn btn-sm btn-outline-danger" @click="updateStatus(order, -1)">Huỷ đơn</button>
             <span v-if="order.status === 3 || order.status === 4 || order.status === -1" class="small text-secondary">{{ order.status === 3 ? 'Đang chờ khách nhận' : order.status === 4 ? 'Đã hoàn thành' : 'Đã huỷ' }}</span>
           </td>
         </tr>

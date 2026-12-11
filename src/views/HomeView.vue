@@ -1,7 +1,7 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { Carousel } from 'bootstrap'
-import { API_URL, requestJson } from '../config/constants.js'
+import { getProducts } from '../config/localDatabase.js'
 import { notify } from '../config/store.js'
 import ProductCard from '../components/common/ProductCard.vue'
 
@@ -61,7 +61,7 @@ onMounted(async () => {
   if (!reducedMotion) heroCarousel.cycle()
 
   try {
-    products.value = await requestJson(`${API_URL}/products?status=ACTIVE`)
+    products.value = getProducts({ status: 'ACTIVE' })
   } catch (error) {
     notify('Không tải được danh sách sản phẩm. Vui lòng thử lại.', 'danger')
   } finally {

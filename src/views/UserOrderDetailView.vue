@@ -1,9 +1,10 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { API_URL, ORDER_STATUS, CookieHelper, formatCurrency, requestJson } from '../config/constants.js'
+import { ORDER_STATUS, CookieHelper, formatCurrency } from '../config/constants.js'
 import { notify } from '../config/store.js'
 import { canCancelUserOrder, canCompleteUserOrder, normalizeUserId, orderBelongsToUser } from '../config/orderUtils.js'
+import { cancelOrder, completeOrder, getOrderById } from '../config/localDatabase.js'
 
 const route = useRoute()
 const order = ref(null)
@@ -22,10 +23,10 @@ const loadOrder = async () => {
     return
   }
   try {
-    const result = await requestJson(`${API_URL}/orders/${encodeURIComponent(requestedId)}?userId=${encodeURIComponent(userId)}`)
+    const result = getOrderById(requestedId, userId)
     if (sequence === loadSequence && orderBelongsToUser(result, userId)) order.value = result
   } catch (error) {
-    if (!error.message.includes('(404)')) notify('Không tải được chi tiết đơn hàng.', 'danger')
+    notify('Không tải được chi tiết đơn hàng.', 'danger')
   } finally {
     if (sequence === loadSequence) loading.value = false
   }
@@ -41,12 +42,9 @@ const updateStatus = async (status) => {
   if (status === -1 && !window.confirm('Bạn có chắc muốn huỷ đơn hàng này?')) return
   busy.value = true
   try {
-    const action = status === -1 ? 'cancel' : 'complete'
-    order.value = await requestJson(`${API_URL}/orders/${encodeURIComponent(order.value.id)}/${action}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userId })
-    })
+    order.value = status === -1
+      ? cancelOrder(order.value.id, userId)
+      : completeOrder(order.value.id, userId)
     notify(status === 4 ? 'Đã xác nhận nhận hàng.' : 'Đơn hàng đã được huỷ.')
   } catch (error) {
     if (error.message.includes('(409)')) {
