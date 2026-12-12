@@ -29,8 +29,4 @@ npm run build
 
 Đây là cách lưu phù hợp cho bản demo/chạy cục bộ. `localStorage` và cookie phía trình duyệt không cung cấp xác thực hay phân quyền an toàn cho môi trường triển khai thực tế.
 
-## Tài khoản kiểm thử
 
-- **Admin:** `admin` / `123`
-- **User hoạt động:** `khach1` / `123`
-- **User bị khoá:** `khach2` / `123`
