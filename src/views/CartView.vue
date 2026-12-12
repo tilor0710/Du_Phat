@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import { CookieHelper, formatCurrency } from '../config/constants.js'
 import { globalState, notify, saveCartToStorage } from '../config/store.js'
 import { validateCartStock } from '../config/productUtils.js'
-import { createOrder, getProducts } from '../config/localDatabase.js'
+import { createOrder, getProducts, saveOrderToDatabaseFile } from '../config/localDatabase.js'
 
 const router = useRouter()
 const submitting = ref(false)
@@ -71,7 +71,7 @@ const checkout = async () => {
       notify(stockErrors[0], 'warning')
       return
     }
-    createOrder({
+    const order = createOrder({
       userId,
       customerName: form.customerName.trim(),
       phone: form.phone.trim(),
@@ -81,6 +81,7 @@ const checkout = async () => {
         quantity: Number(item.quantity)
       }))
     })
+    await saveOrderToDatabaseFile(order)
     globalState.cart = []
     saveCartToStorage()
     notify('Đặt hàng thành công! Đơn hàng đang chờ xác nhận.')

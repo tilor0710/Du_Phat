@@ -73,6 +73,19 @@ export const addUser = ({ fullName, username, password }) => updateDatabase((dat
   return user
 })
 
+export const saveUserToDatabaseFile = async (user) => {
+  const response = await fetch('/api/users', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(user)
+  })
+  if (!response.ok) {
+    const result = await response.json().catch(() => null)
+    throw new Error(result?.message || 'Không thể lưu tài khoản vào db.json.')
+  }
+  return response.json()
+}
+
 export const setUserStatus = (userId, status) => updateDatabase((database) => {
   const user = findUser(database, userId)
   if (!user || user.role !== 'USER') throw new Error('Không tìm thấy tài khoản khách hàng.')
@@ -186,6 +199,35 @@ export const createOrder = ({ userId, customerName, phone, address, items }) => 
   database.orders.push(order)
   return order
 })
+
+export const saveOrderToDatabaseFile = async (order) => {
+  const response = await fetch('/api/orders', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(order)
+  })
+  if (!response.ok) {
+    const result = await response.json().catch(() => null)
+    throw new Error(result?.message || 'Không thể lưu đơn hàng vào db.json.')
+  }
+  return response.json()
+}
+
+export const saveCompletedOrderToDatabaseFile = async (order) => {
+  if (Number(order?.status) !== 4) {
+    throw new Error('Chỉ đơn hàng đã hoàn thành mới được lưu.')
+  }
+  const response = await fetch('/api/orders', {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(order)
+  })
+  if (!response.ok) {
+    const result = await response.json().catch(() => null)
+    throw new Error(result?.message || 'Không thể lưu đơn hàng hoàn thành vào db.json.')
+  }
+  return response.json()
+}
 
 export const cancelOrder = (orderId, requesterId) => updateDatabase((database) => {
   const requester = findUser(database, requesterId)

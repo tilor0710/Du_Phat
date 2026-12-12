@@ -3,7 +3,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { ORDER_STATUS, CookieHelper, formatCurrency } from '../config/constants.js'
 import { notify } from '../config/store.js'
 import { canCancelUserOrder, canCompleteUserOrder, filterOrdersForUser, normalizeUserId } from '../config/orderUtils.js'
-import { cancelOrder, completeOrder, getOrders } from '../config/localDatabase.js'
+import { cancelOrder, completeOrder, getOrders, saveCompletedOrderToDatabaseFile } from '../config/localDatabase.js'
 
 const orders = ref([])
 const loading = ref(true)
@@ -49,6 +49,7 @@ const patchStatus = async (order, status) => {
     const updated = status === -1
       ? cancelOrder(order.id, userId)
       : completeOrder(order.id, userId)
+    if (status === 4) await saveCompletedOrderToDatabaseFile(updated)
     Object.assign(order, updated)
     if (selectedOrder.value?.id === order.id) Object.assign(selectedOrder.value, updated)
     notify(status === -1 ? 'Đơn hàng đã được huỷ.' : 'Đã xác nhận nhận hàng. Cảm ơn bạn!')

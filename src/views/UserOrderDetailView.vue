@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 import { ORDER_STATUS, CookieHelper, formatCurrency } from '../config/constants.js'
 import { notify } from '../config/store.js'
 import { canCancelUserOrder, canCompleteUserOrder, normalizeUserId, orderBelongsToUser } from '../config/orderUtils.js'
-import { cancelOrder, completeOrder, getOrderById } from '../config/localDatabase.js'
+import { cancelOrder, completeOrder, getOrderById, saveCompletedOrderToDatabaseFile } from '../config/localDatabase.js'
 
 const route = useRoute()
 const order = ref(null)
@@ -45,6 +45,7 @@ const updateStatus = async (status) => {
     order.value = status === -1
       ? cancelOrder(order.value.id, userId)
       : completeOrder(order.value.id, userId)
+    if (status === 4) await saveCompletedOrderToDatabaseFile(order.value)
     notify(status === 4 ? 'Đã xác nhận nhận hàng.' : 'Đơn hàng đã được huỷ.')
   } catch (error) {
     if (error.message.includes('(409)')) {

@@ -31,6 +31,14 @@
       "password": "123",
       "role": "USER",
       "status": "ACTIVE"
+    },
+    {
+      "id": "uad2e3ca801324d7d956709d82cc968bb",
+      "fullName": "hoang minh",
+      "username": "khach4",
+      "password": "123",
+      "role": "USER",
+      "status": "ACTIVE"
     }
   ],
   "products": [
@@ -136,7 +144,7 @@
       "name": "Bộ Muỗng Vá Silicone Dủ Phát 5 Món",
       "category": "Dụng cụ nấu nướng",
       "price": 99000,
-      "stockQuantity": 99,
+      "stockQuantity": 98,
       "image": "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500&q=80",
       "description": "Bộ 5 muỗng vá silicone Dủ Phát gồm các dụng cụ cơ bản để đảo, múc và phục vụ món ăn. Chất liệu silicone chịu nhiệt, bề mặt mềm giúp hạn chế làm xước lớp chống dính khi thao tác nhẹ nhàng. Dụng cụ có thể rửa sạch sau khi dùng.",
       "status": "ACTIVE",
@@ -272,7 +280,7 @@
       ],
       "status": "ACTIVE",
       "code": "p10",
-      "stockQuantity": 29
+      "stockQuantity": 28
     },
     {
       "id": "p11",
@@ -440,7 +448,7 @@
       ],
       "status": "ACTIVE",
       "code": "p17",
-      "stockQuantity": 25
+      "stockQuantity": 24
     },
     {
       "id": "p18",
@@ -620,15 +628,17 @@
       "address": "123 Đường 3/2, Ninh Kiều, Cần Thơ",
       "items": [
         {
-          "productId": "p1",
-          "name": "Nồi Cơm Điện Tử Dủ Phát DP-18L",
           "price": 1250000,
-          "quantity": 1
+          "quantity": 1,
+          "productId": "p1",
+          "name": "Nồi Cơm Điện Tử Dủ Phát DP-18L"
         }
       ],
       "totalAmount": 1250000,
       "status": 4,
-      "createdAt": "01/12/2026, 10:30:00"
+      "createdAt": "01/12/2026, 10:30:00",
+      "subtotal": 1250000,
+      "shipping": 0
     },
     {
       "id": "ord1796814222710",
@@ -647,6 +657,38 @@
       "totalAmount": 129000,
       "status": 3,
       "createdAt": "18:03:42 9/12/2026"
+    },
+    {
+      "id": "ordf31854e0301c41ffb44f86df8014cd5a",
+      "userId": "u2",
+      "customerName": "nguyen van B",
+      "phone": "0963706031",
+      "address": "145 thạnh Lợi A, Thạnh Hòa, Cần Thơ",
+      "items": [
+        {
+          "productId": "p10",
+          "name": "Bộ Dao Nhà Bếp Dủ Phát 5 Món",
+          "price": 279000,
+          "quantity": 1
+        },
+        {
+          "productId": "p5",
+          "name": "Bộ Muỗng Vá Silicone Dủ Phát 5 Món",
+          "price": 99000,
+          "quantity": 1
+        },
+        {
+          "productId": "p17",
+          "name": "Chảo Inox 3 Lớp Dủ Phát 26cm",
+          "price": 829000,
+          "quantity": 1
+        }
+      ],
+      "subtotal": 1207000,
+      "shipping": 0,
+      "totalAmount": 1207000,
+      "status": 0,
+      "createdAt": "16:58:28 12/12/2026"
     }
   ]
 }

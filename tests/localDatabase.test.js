@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   advanceOrderStatus,
   cancelOrder,
+  completeOrder,
   createOrder,
   deleteProduct,
   getOrders,
@@ -84,5 +85,21 @@ describe('browser local database', () => {
     expect(() => advanceOrderStatus(order.id, 'u1', 3)).toThrow(/từng bước/i)
     cancelOrder(order.id, 'u1')
     expect(getOrders('u2').find((item) => item.id === order.id).status).toBe(-1)
+  })
+
+  it('allows a user to complete an order only after delivery', () => {
+    const order = createOrder({
+      userId: 'u2',
+      customerName: 'Nguyễn Văn An',
+      phone: '0909123456',
+      address: 'Địa chỉ kiểm thử',
+      items: [{ productId: 'p1', quantity: 1 }]
+    })
+
+    expect(() => completeOrder(order.id, 'u2')).toThrow(/đã giao hàng/i)
+    advanceOrderStatus(order.id, 'u1', 1)
+    advanceOrderStatus(order.id, 'u1', 2)
+    advanceOrderStatus(order.id, 'u1', 3)
+    expect(completeOrder(order.id, 'u2').status).toBe(4)
   })
 })

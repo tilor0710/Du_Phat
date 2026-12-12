@@ -2,7 +2,7 @@
 import { reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { CookieHelper } from '../config/constants.js'
-import { addUser, getUserByCredentials } from '../config/localDatabase.js'
+import { addUser, getUserByCredentials, saveUserToDatabaseFile } from '../config/localDatabase.js'
 import { globalState, notify } from '../config/store.js'
 
 const route = useRoute()
@@ -33,11 +33,12 @@ const handleLogin = async () => {
 const handleRegister = async () => {
   loading.value = true
   try {
-    addUser({
+    const user = addUser({
       fullName: registerForm.fullName.trim(),
       username: registerForm.username.trim(),
       password: registerForm.password
     })
+    await saveUserToDatabaseFile(user)
     notify('Đăng ký thành công. Mời bạn đăng nhập.')
     isLogin.value = true
     Object.assign(registerForm, { fullName: '', username: '', password: '' })
