@@ -184,7 +184,7 @@
       ],
       "status": "ACTIVE",
       "code": "p6",
-      "stockQuantity": 25
+      "stockQuantity": 24
     },
     {
       "id": "p7",
@@ -617,6 +617,19 @@
       "status": "ACTIVE",
       "code": "p24",
       "stockQuantity": 21
+    },
+    {
+      "id": "p1797070603331",
+      "code": "p30",
+      "name": "Bát canh (tô canh) tròn 21,5cm dung tích 1.820ml sứ xương | Plain White 9990L - 50191A",
+      "category": "Thiết bị nhà bếp",
+      "price": 100000,
+      "stockQuantity": 100,
+      "image": "https://product.hstatic.net/200000296482/product/4000l_-_915710_c52cd7687207437a8c24e12e94c5eba8_master.jpg",
+      "description": "Tô mỳ đường kính 21,5cm Plain White Collection được làm từ chất liệu sứ xương cao cấp, thuộc thương hiệu hàng đầu tại Nhật - Noritake. Tô có thiết kế gọn gàng, giúp dễ dàng bố trí các món ăn một cách thẩm mỹ. Sản phẩm không chỉ đẹp mắt mà còn rất tiện dụng, phù hợp cho mọi bữa ăn.",
+      "status": "ACTIVE",
+      "specifications": {},
+      "features": []
     }
   ],
   "orders": [
@@ -655,7 +668,7 @@
         }
       ],
       "totalAmount": 129000,
-      "status": 3,
+      "status": 4,
       "createdAt": "18:03:42 9/12/2026"
     },
     {
@@ -689,6 +702,26 @@
       "totalAmount": 1207000,
       "status": 0,
       "createdAt": "16:58:28 12/12/2026"
+    },
+    {
+      "id": "ord30b58d0af04d401390c3d7b00e47dd7a",
+      "userId": "uad2e3ca801324d7d956709d82cc968bb",
+      "customerName": "hoang minh",
+      "phone": "0963706031",
+      "address": "145 thạnh Lợi A, Thạnh Hòa, Cần Thơ",
+      "items": [
+        {
+          "productId": "p6",
+          "name": "Bộ Khăn Lau Bếp Cotton Dủ Phát 6 Chiếc",
+          "price": 129000,
+          "quantity": 1
+        }
+      ],
+      "subtotal": 129000,
+      "shipping": 30000,
+      "totalAmount": 159000,
+      "status": 4,
+      "createdAt": "16:46:38 12/12/2026"
     }
   ]
 }

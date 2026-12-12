@@ -4,6 +4,100 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const addDatabaseApi = (server) => {
+  server.middlewares.use('/api/products', (request, response, next) => {
+    if (!['POST', 'PATCH', 'DELETE'].includes(request.method)) return next()
+
+    let body = ''
+    request.setEncoding('utf8')
+    request.on('data', (chunk) => {
+      body += chunk
+    })
+    request.on('end', () => {
+      try {
+        const payload = JSON.parse(body)
+        const databasePath = path.resolve(process.cwd(), 'db.json')
+        const database = JSON.parse(fs.readFileSync(databasePath, 'utf8'))
+
+        if (request.method === 'DELETE') {
+          if (!payload?.id) {
+            response.statusCode = 400
+            response.setHeader('Content-Type', 'application/json')
+            response.end(JSON.stringify({ message: 'Thiếu ID sản phẩm cần xoá.' }))
+            return
+          }
+
+          const index = database.products.findIndex((item) => String(item.id) === String(payload.id))
+          if (index < 0) {
+            response.statusCode = 404
+            response.setHeader('Content-Type', 'application/json')
+            response.end(JSON.stringify({ message: 'Không tìm thấy sản phẩm trong db.json.' }))
+            return
+          }
+          if (database.orders.some((order) =>
+            order.items?.some((item) => String(item.productId) === String(payload.id))
+          )) {
+            response.statusCode = 409
+            response.setHeader('Content-Type', 'application/json')
+            response.end(JSON.stringify({ message: 'Sản phẩm đã có trong đơn hàng, không thể xoá.' }))
+            return
+          }
+
+          const [removedProduct] = database.products.splice(index, 1)
+          fs.writeFileSync(databasePath, `${JSON.stringify(database, null, 2)}\n`, 'utf8')
+          response.statusCode = 200
+          response.setHeader('Content-Type', 'application/json')
+          response.end(JSON.stringify({ product: removedProduct }))
+          return
+        }
+
+        const product = payload
+        if (!product?.id || !product?.code || !product?.name || !['ACTIVE', 'INACTIVE'].includes(product.status)) {
+          response.statusCode = 400
+          response.setHeader('Content-Type', 'application/json')
+          response.end(JSON.stringify({ message: 'Thông tin sản phẩm không hợp lệ.' }))
+          return
+        }
+
+        const existingProduct = database.products.find((item) => String(item.id) === String(product.id))
+        if (request.method === 'PATCH' && !existingProduct) {
+          response.statusCode = 404
+          response.setHeader('Content-Type', 'application/json')
+          response.end(JSON.stringify({ message: 'Không tìm thấy sản phẩm trong db.json.' }))
+          return
+        }
+
+        const duplicate = database.products.some((item) =>
+          (request.method === 'POST' && String(item.id) === String(product.id)) ||
+          (String(item.id) !== String(product.id) &&
+            String(item.code).toLocaleLowerCase() === String(product.code).toLocaleLowerCase())
+        )
+        if (duplicate) {
+          response.statusCode = 409
+          response.setHeader('Content-Type', 'application/json')
+          response.end(JSON.stringify({ message: 'Mã hoặc ID sản phẩm đã tồn tại.' }))
+          return
+        }
+
+        let savedProduct
+        if (request.method === 'POST') {
+          database.products.push(product)
+          savedProduct = product
+        } else {
+          savedProduct = Object.assign(existingProduct, product, { id: existingProduct.id })
+        }
+        fs.writeFileSync(databasePath, `${JSON.stringify(database, null, 2)}\n`, 'utf8')
+
+        response.statusCode = request.method === 'POST' ? 201 : 200
+        response.setHeader('Content-Type', 'application/json')
+        response.end(JSON.stringify({ product: savedProduct }))
+      } catch (error) {
+        response.statusCode = 500
+        response.setHeader('Content-Type', 'application/json')
+        response.end(JSON.stringify({ message: error.message || 'Không thể đồng bộ sản phẩm vào db.json.' }))
+      }
+    })
+  })
+
   server.middlewares.use('/api/users', (request, response, next) => {
     if (request.method !== 'POST') return next()
 

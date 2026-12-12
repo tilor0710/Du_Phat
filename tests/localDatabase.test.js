@@ -5,8 +5,11 @@ import {
   completeOrder,
   createOrder,
   deleteProduct,
+  deleteProductFromDatabaseFile,
   getOrders,
-  getProductById
+  getProductById,
+  saveProductToDatabaseFile,
+  updateProductInDatabaseFile
 } from '../src/config/localDatabase.js'
 
 const createStorage = () => {
@@ -20,6 +23,53 @@ const createStorage = () => {
 describe('browser local database', () => {
   beforeEach(() => {
     vi.stubGlobal('localStorage', createStorage())
+  })
+
+  it('sends a new product to the database file API and reports API errors', async () => {
+    const product = { id: 'p-new', code: 'NEW-1', name: 'Sản phẩm mới' }
+    const fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ product })
+    })
+    vi.stubGlobal('fetch', fetch)
+
+    await expect(saveProductToDatabaseFile(product)).resolves.toEqual({ product })
+    expect(fetch).toHaveBeenCalledWith('/api/products', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(product)
+    })
+
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: false,
+      json: async () => ({ message: 'Mã sản phẩm đã tồn tại.' })
+    }))
+    await expect(saveProductToDatabaseFile(product)).rejects.toThrow('Mã sản phẩm đã tồn tại.')
+
+    const updatedProduct = { ...product, status: 'INACTIVE' }
+    const updateFetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ product: updatedProduct })
+    })
+    vi.stubGlobal('fetch', updateFetch)
+    await expect(updateProductInDatabaseFile(updatedProduct)).resolves.toEqual({ product: updatedProduct })
+    expect(updateFetch).toHaveBeenCalledWith('/api/products', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(updatedProduct)
+    })
+
+    const deleteFetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ product: updatedProduct })
+    })
+    vi.stubGlobal('fetch', deleteFetch)
+    await expect(deleteProductFromDatabaseFile(updatedProduct.id)).resolves.toEqual({ product: updatedProduct })
+    expect(deleteFetch).toHaveBeenCalledWith('/api/products', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: updatedProduct.id })
+    })
   })
 
   it('seeds from db.json, prices orders from current products, and persists stock changes', () => {

@@ -3,7 +3,7 @@ import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { PRODUCT_CATEGORIES, formatCurrency } from '../../config/constants.js'
 import { notify } from '../../config/store.js'
 import { getStockQuantity, validateProduct } from '../../config/productUtils.js'
-import { addProduct, deleteProduct as removeProduct, getOrders, getProducts, updateProduct } from '../../config/localDatabase.js'
+import { addProduct, deleteProduct as removeProduct, deleteProductFromDatabaseFile, getOrders, getProducts, saveProductToDatabaseFile, updateProduct, updateProductInDatabaseFile } from '../../config/localDatabase.js'
 
 const products = ref([])
 const purchasedProductIds = ref(new Set())
@@ -21,6 +21,7 @@ const pageSize = 8
 const formError = ref('')
 const productNameInput = ref(null)
 const previousFocus = ref(null)
+const specificationRows = ref([])
 const presetPrices = [99000, 129000, 159000, 189000, 229000, 279000, 320000, 329000, 389000, 459000, 529000, 629000, 729000, 829000, 850000, 949000, 1090000, 1250000, 1290000, 1490000, 1790000, 1890000, 2090000, 2690000]
 const priceOptions = computed(() => [...new Set([...presetPrices, ...products.value.map((product) => Number(product.price)).filter(Number.isFinite)])].sort((a, b) => a - b))
 const filteredProducts = computed(() => {
@@ -42,6 +43,11 @@ const pageCount = computed(() => Math.max(1, Math.ceil(filteredProducts.value.le
 const visibleProducts = computed(() => filteredProducts.value.slice((page.value - 1) * pageSize, page.value * pageSize))
 const form = reactive({ id: '', code: '', name: '', category: PRODUCT_CATEGORIES[0], price: presetPrices[0], stockQuantity: 0, image: '', description: '', status: 'ACTIVE', specifications: {}, features: [] })
 watch([searchQuery, categoryFilter, statusFilter, minPrice, maxPrice, sortDirection], () => { page.value = 1 })
+
+const addSpecification = () => specificationRows.value.push({ label: '', value: '' })
+const removeSpecification = (index) => specificationRows.value.splice(index, 1)
+const addFeature = () => form.features.push('')
+const removeFeature = (index) => form.features.splice(index, 1)
 
 const loadProducts = async () => {
   loading.value = true
@@ -66,14 +72,27 @@ const showEditor = async () => {
 const openCreate = () => {
   formError.value = ''
   Object.assign(form, { id: '', code: '', name: '', category: PRODUCT_CATEGORIES[0], price: priceOptions.value[0] || presetPrices[0], stockQuantity: 0, image: '', description: '', status: 'ACTIVE', specifications: {}, features: [] })
+  specificationRows.value = []
   showEditor()
 }
 const openEdit = (product) => {
   formError.value = ''
+  const specifications = product.specifications || product.technicalSpecs || product.specs || {}
+  specificationRows.value = Array.isArray(specifications)
+    ? specifications.map((item, index) => ({
+      label: String(item.label || item.name || `Thông số ${index + 1}`),
+      value: String(item.value ?? item.content ?? '')
+    }))
+    : Object.entries(specifications).map(([label, value]) => ({
+      label,
+      value: Array.isArray(value) ? value.join(', ') : String(value ?? '')
+    }))
   Object.assign(form, { id: '', code: '', name: '', category: PRODUCT_CATEGORIES[0], price: presetPrices[0], stockQuantity: 0, image: '', description: '', status: 'ACTIVE', specifications: {}, features: [] }, product, {
     code: String(product.code || product.id),
     price: Number(product.price),
-    stockQuantity: getStockQuantity(product)
+    stockQuantity: getStockQuantity(product),
+    specifications: {},
+    features: Array.isArray(product.features) ? product.features.map(String) : []
   })
   showEditor()
 }
@@ -92,11 +111,18 @@ const saveProduct = async () => {
   saving.value = true
   try {
     const code = String(form.code).trim()
-    const payload = { ...form, code, id: form.id || code, price: Number(form.price), stockQuantity: Number(form.stockQuantity) }
+    const specifications = Object.fromEntries(specificationRows.value
+      .map(({ label, value }) => [String(label).trim(), String(value).trim()])
+      .filter(([label, value]) => label && value))
+    const features = form.features.map((feature) => String(feature).trim()).filter(Boolean)
+    const payload = { ...form, code, id: form.id || code, price: Number(form.price), stockQuantity: Number(form.stockQuantity), specifications, features }
     if (form.id) {
+      await updateProductInDatabaseFile(payload)
       updateProduct(form.id, payload)
     } else {
-      addProduct({ ...payload, id: `p${Date.now()}` })
+      const product = { ...payload, id: `p${Date.now()}` }
+      await saveProductToDatabaseFile(product)
+      addProduct(product)
     }
     showForm.value = false
     await nextTick()
@@ -104,7 +130,7 @@ const saveProduct = async () => {
     notify('Đã lưu sản phẩm.')
     await loadProducts()
   } catch (error) {
-    notify('Không thể lưu sản phẩm. Vui lòng kiểm tra dữ liệu.', 'danger')
+    notify(error.message || 'Không thể lưu sản phẩm. Vui lòng kiểm tra dữ liệu.', 'danger')
   } finally {
     saving.value = false
   }
@@ -119,11 +145,12 @@ const deleteProduct = async (product) => {
       notify('Sản phẩm đã xuất hiện trong đơn hàng. Hãy chuyển trạng thái sang INACTIVE thay vì xoá.', 'warning')
       return
     }
+    await deleteProductFromDatabaseFile(product.id)
     removeProduct(product.id)
     notify('Đã xoá sản phẩm.')
     await loadProducts()
   } catch (error) {
-    notify('Không thể kiểm tra đơn hàng hoặc xoá sản phẩm.', 'danger')
+    notify(error.message || 'Không thể kiểm tra đơn hàng hoặc xoá sản phẩm.', 'danger')
   }
 }
 </script>
@@ -173,6 +200,24 @@ const deleteProduct = async (product) => {
             <div class="col-md-4"><label for="product-status" class="form-label">Trạng thái</label><select id="product-status" v-model="form.status" class="form-select"><option value="ACTIVE">Đang bán</option><option value="INACTIVE">Ngừng bán</option></select></div>
             <div class="col-12"><label for="product-image" class="form-label">URL hình ảnh</label><input id="product-image" v-model.trim="form.image" class="form-control" type="url" maxlength="2048" required></div>
             <div class="col-12"><label for="product-description" class="form-label">Mô tả</label><textarea id="product-description" v-model.trim="form.description" class="form-control" rows="4" maxlength="1000"></textarea></div>
+            <div class="col-12"><hr class="my-1"><h3 class="h6 mb-0">Thông số kỹ thuật</h3></div>
+            <div v-for="(specification, index) in specificationRows" :key="index" class="col-12">
+              <div class="row g-2 align-items-center">
+                <div class="col-5"><label :for="`product-specification-label-${index}`" class="visually-hidden">Tên thông số</label><input :id="`product-specification-label-${index}`" v-model.trim="specification.label" class="form-control" placeholder="Tên thông số"></div>
+                <div class="col-5"><label :for="`product-specification-value-${index}`" class="visually-hidden">Giá trị</label><input :id="`product-specification-value-${index}`" v-model.trim="specification.value" class="form-control" placeholder="Giá trị"></div>
+                <div class="col-2"><button type="button" class="btn btn-outline-danger w-100" :aria-label="`Xoá thông số ${index + 1}`" @click="removeSpecification(index)"><i class="bi bi-trash"></i></button></div>
+              </div>
+            </div>
+            <div class="col-12"><button type="button" class="btn btn-sm btn-outline-primary" @click="addSpecification"><i class="bi bi-plus-lg me-1"></i>Thêm thông số</button></div>
+            <div class="col-12"><hr class="my-1"><h3 class="h6 mb-0">Điểm nổi bật</h3></div>
+            <div v-for="(feature, index) in form.features" :key="index" class="col-12">
+              <div class="input-group">
+                <label :for="`product-feature-${index}`" class="visually-hidden">Điểm nổi bật {{ index + 1 }}</label>
+                <input :id="`product-feature-${index}`" v-model.trim="form.features[index]" class="form-control" placeholder="Nhập điểm nổi bật">
+                <button type="button" class="btn btn-outline-danger" :aria-label="`Xoá điểm nổi bật ${index + 1}`" @click="removeFeature(index)"><i class="bi bi-trash"></i></button>
+              </div>
+            </div>
+            <div class="col-12"><button type="button" class="btn btn-sm btn-outline-primary" @click="addFeature"><i class="bi bi-plus-lg me-1"></i>Thêm điểm nổi bật</button></div>
           </div>
         </div>
         <footer class="admin-product-modal__footer"><button class="btn btn-accent" :disabled="saving"><span v-if="saving" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>{{ saving ? 'Đang lưu...' : 'Lưu sản phẩm' }}</button><button class="btn btn-outline-secondary" type="button" :disabled="saving" @click="closeForm">Huỷ</button></footer>

@@ -113,6 +113,24 @@ export const addProduct = (product) => updateDatabase((database) => {
   return product
 })
 
+const syncProductToDatabaseFile = async (product, method) => {
+  const response = await fetch('/api/products', {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(product)
+  })
+  if (!response.ok) {
+    const result = await response.json().catch(() => null)
+    throw new Error(result?.message || 'Không thể đồng bộ sản phẩm vào db.json.')
+  }
+  return response.json()
+}
+
+export const saveProductToDatabaseFile = (product) => syncProductToDatabaseFile(product, 'POST')
+export const updateProductInDatabaseFile = (product) => syncProductToDatabaseFile(product, 'PATCH')
+export const deleteProductFromDatabaseFile = (productId) =>
+  syncProductToDatabaseFile({ id: productId }, 'DELETE')
+
 export const updateProduct = (productId, changes) => updateDatabase((database) => {
   const product = database.products.find((item) => String(item.id) === String(productId))
   if (!product) throw new Error('Không tìm thấy sản phẩm.')
