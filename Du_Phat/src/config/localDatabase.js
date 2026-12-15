@@ -1,4 +1,4 @@
-import seedData from '../../db.json'
+import seedData from '../../../db/db.json'
 
 const STORAGE_KEY = 'duphat_database_v1'
 

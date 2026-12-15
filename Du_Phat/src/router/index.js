@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { CookieHelper } from '../config/constants.js'
-import { getUserById } from '../config/localDatabase.js'
+import { fetchUserById } from '../services/apiService.js'
 import { globalState, notify } from '../config/store.js'
 
 import HomeView from '../views/HomeView.vue'
@@ -44,7 +44,7 @@ router.beforeEach(async (to) => {
   const userId = CookieHelper.get('userId')
   if (userId) {
     try {
-      const user = getUserById(userId)
+      const user = await fetchUserById(userId)
       if (user?.status === 'ACTIVE') {
         globalState.currentUser = user
       } else {

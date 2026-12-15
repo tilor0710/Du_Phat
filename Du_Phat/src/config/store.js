@@ -1,4 +1,5 @@
 import { reactive } from 'vue'
+import { fetchProducts } from '../services/apiService.js'
 
 const readCart = () => {
   try {
@@ -29,6 +30,26 @@ export const dismissToast = (id) => {
 
 export const saveCartToStorage = () => {
   localStorage.setItem('duphat_cart', JSON.stringify(globalState.cart))
+}
+
+export const syncCartStockWithApi = async () => {
+  const products = await fetchProducts({ status: 'ACTIVE' })
+  const productsById = new Map(products.map((product) => [String(product.id), product]))
+
+  globalState.cart = globalState.cart.flatMap((item) => {
+    const product = productsById.get(String(item.productId))
+    const stock = Number(product?.stockQuantity)
+    if (!product || !Number.isFinite(stock) || stock <= 0) return []
+
+    item.name = product.name
+    item.price = Number(product.price) || 0
+    item.image = product.image
+    item.stockQuantity = stock
+    item.quantity = Math.min(Math.max(1, Math.floor(Number(item.quantity) || 1)), stock)
+    return [item]
+  })
+  saveCartToStorage()
+  return globalState.cart
 }
 
 export const addToCart = (product, quantity = 1) => {

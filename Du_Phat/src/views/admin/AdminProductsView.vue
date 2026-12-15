@@ -3,12 +3,14 @@ import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { PRODUCT_CATEGORIES, formatCurrency } from '../../config/constants.js'
 import { notify } from '../../config/store.js'
 import { getStockQuantity, validateProduct } from '../../config/productUtils.js'
-import { addProduct, deleteProduct as removeProduct, deleteProductFromDatabaseFile, getOrders, getProducts, saveProductToDatabaseFile, updateProduct, updateProductInDatabaseFile } from '../../config/localDatabase.js'
+import { createProductApi, deleteProductApi, fetchOrders, fetchProducts, updateProductApi } from '../../services/apiService.js'
 
 const products = ref([])
 const purchasedProductIds = ref(new Set())
 const loading = ref(true)
+const loadError = ref(false)
 const saving = ref(false)
+const deletingProductId = ref(null)
 const showForm = ref(false)
 const searchQuery = ref('')
 const statusFilter = ref('ALL')
@@ -52,11 +54,20 @@ const removeFeature = (index) => form.features.splice(index, 1)
 const loadProducts = async () => {
   loading.value = true
   try {
-    const [allProducts, orders] = [getProducts(), getOrders()]
+    const [allProducts, orders] = await Promise.all([fetchProducts(), fetchOrders()])
+    if (!Array.isArray(allProducts) || !Array.isArray(orders)) {
+      throw new Error('Dữ liệu quản lý sản phẩm không hợp lệ.')
+    }
+
     products.value = allProducts.sort((a, b) => Number(a.price) - Number(b.price))
     purchasedProductIds.value = new Set(orders.flatMap((order) => (order.items || []).map((item) => String(item.productId))))
+    page.value = Math.min(page.value, pageCount.value)
+    loadError.value = false
+    return true
   } catch (error) {
-    notify('Không tải được dữ liệu quản lý sản phẩm.', 'danger')
+    loadError.value = true
+    notify(error.message || 'Không tải được dữ liệu quản lý sản phẩm.', 'danger')
+    return false
   } finally {
     loading.value = false
   }
@@ -103,6 +114,7 @@ const closeForm = async () => {
   if (previousFocus.value?.isConnected) previousFocus.value.focus()
 }
 const saveProduct = async () => {
+  if (saving.value || deletingProductId.value !== null) return
   formError.value = validateProduct(form, products.value, Boolean(form.id))
   if (formError.value) {
     notify(formError.value, 'warning')
@@ -117,40 +129,48 @@ const saveProduct = async () => {
     const features = form.features.map((feature) => String(feature).trim()).filter(Boolean)
     const payload = { ...form, code, id: form.id || code, price: Number(form.price), stockQuantity: Number(form.stockQuantity), specifications, features }
     if (form.id) {
-      await updateProductInDatabaseFile(payload)
-      updateProduct(form.id, payload)
+      await updateProductApi(form.id, payload)
     } else {
       const product = { ...payload, id: `p${Date.now()}` }
-      await saveProductToDatabaseFile(product)
-      addProduct(product)
+      await createProductApi(product)
     }
     showForm.value = false
     await nextTick()
     if (previousFocus.value?.isConnected) previousFocus.value.focus()
-    notify('Đã lưu sản phẩm.')
-    await loadProducts()
+    const refreshed = await loadProducts()
+    notify(
+      refreshed ? 'Đã lưu sản phẩm.' : 'Đã lưu sản phẩm nhưng chưa thể tải lại danh sách.',
+      refreshed ? 'success' : 'warning'
+    )
   } catch (error) {
-    notify(error.message || 'Không thể lưu sản phẩm. Vui lòng kiểm tra dữ liệu.', 'danger')
+    const message = error.message || 'Không thể lưu sản phẩm. Vui lòng kiểm tra dữ liệu.'
+    notify(message, /đã tồn tại|đã có/i.test(message) ? 'warning' : 'danger')
   } finally {
     saving.value = false
   }
 }
 const deleteProduct = async (product) => {
+  if (saving.value || deletingProductId.value !== null) return
   if (!window.confirm(`Bạn có chắc muốn xoá sản phẩm "${product.name}"?`)) return
+  const productId = String(product.id)
+  deletingProductId.value = productId
   try {
-    const orders = getOrders()
-    const hasBeenOrdered = orders.some((order) => (order.items || []).some((item) => String(item.productId) === String(product.id)))
-    if (hasBeenOrdered) {
-      purchasedProductIds.value.add(String(product.id))
-      notify('Sản phẩm đã xuất hiện trong đơn hàng. Hãy chuyển trạng thái sang INACTIVE thay vì xoá.', 'warning')
-      return
-    }
-    await deleteProductFromDatabaseFile(product.id)
-    removeProduct(product.id)
-    notify('Đã xoá sản phẩm.')
-    await loadProducts()
+    await deleteProductApi(productId)
+    const refreshed = await loadProducts()
+    notify(
+      refreshed ? 'Đã xoá sản phẩm.' : 'Đã xoá sản phẩm nhưng chưa thể tải lại danh sách.',
+      refreshed ? 'success' : 'warning'
+    )
   } catch (error) {
-    notify(error.message || 'Không thể kiểm tra đơn hàng hoặc xoá sản phẩm.', 'danger')
+    const message = error.message || 'Không thể xoá sản phẩm.'
+    if (/đơn hàng|xuất hiện/i.test(message)) {
+      purchasedProductIds.value = new Set([...purchasedProductIds.value, productId])
+      notify(`${message} Hãy chuyển trạng thái sang INACTIVE thay vì xoá.`, 'warning')
+    } else {
+      notify(message, 'danger')
+    }
+  } finally {
+    deletingProductId.value = null
   }
 }
 </script>
@@ -159,7 +179,7 @@ const deleteProduct = async (product) => {
   <section>
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
       <div><div class="eyebrow">Khu vực quản trị</div><h1 class="page-title h2 mb-0">Quản lý sản phẩm</h1><p class="text-secondary mb-0 mt-2">{{ products.length }} sản phẩm · {{ products.filter((product) => product.status === 'ACTIVE').length }} đang bán</p></div>
-      <button class="btn btn-accent" :disabled="loading" @click="openCreate"><i class="bi bi-plus-lg me-2"></i>Thêm sản phẩm</button>
+      <button class="btn btn-accent" :disabled="loading || saving || deletingProductId !== null" @click="openCreate"><i class="bi bi-plus-lg me-2"></i>Thêm sản phẩm</button>
     </div>
     <div class="surface-card p-3 p-md-4">
       <div v-if="loading" class="text-center p-5"><div class="spinner-border text-primary"></div><p class="text-secondary mt-3 mb-0">Đang tải dữ liệu...</p></div>
@@ -180,9 +200,9 @@ const deleteProduct = async (product) => {
           <td><div class="d-flex align-items-center gap-3"><img :src="product.image" :alt="product.name" class="rounded-3" style="width:54px;height:54px;object-fit:cover"><div><div class="fw-semibold">{{ product.name }}</div><small class="text-secondary">#{{ product.id }}</small></div></div></td>
           <td>{{ product.category }}</td><td class="fw-bold text-warning">{{ formatCurrency(product.price) }}</td><td :class="{ 'text-danger fw-bold': getStockQuantity(product) === 0 }">{{ getStockQuantity(product) }}</td>
           <td><span class="badge" :class="product.status === 'ACTIVE' ? 'text-bg-success' : 'text-bg-secondary'">{{ product.status }}</span></td>
-          <td class="text-nowrap"><button class="btn btn-sm btn-outline-primary me-2" @click="openEdit(product)"><i class="bi bi-pencil me-1"></i>Sửa</button><button class="btn btn-sm btn-outline-danger" :disabled="purchasedProductIds.has(String(product.id))" :title="purchasedProductIds.has(String(product.id)) ? 'Đã có trong đơn hàng; chuyển sang INACTIVE' : 'Xoá sản phẩm'" @click="deleteProduct(product)"><i class="bi bi-trash me-1"></i>Xoá</button><small v-if="purchasedProductIds.has(String(product.id))" class="d-block text-secondary mt-1">Đã bán · chỉ chuyển INACTIVE</small></td>
+          <td class="text-nowrap"><button class="btn btn-sm btn-outline-primary me-2" :disabled="saving || deletingProductId !== null" @click="openEdit(product)"><i class="bi bi-pencil me-1"></i>Sửa</button><button class="btn btn-sm btn-outline-danger" :disabled="purchasedProductIds.has(String(product.id)) || saving || deletingProductId !== null" :title="purchasedProductIds.has(String(product.id)) ? 'Đã có trong đơn hàng; chuyển sang INACTIVE' : 'Xoá sản phẩm'" @click="deleteProduct(product)"><span v-if="deletingProductId === String(product.id)" class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span><i v-else class="bi bi-trash me-1"></i>{{ deletingProductId === String(product.id) ? 'Đang xoá...' : 'Xoá' }}</button><small v-if="purchasedProductIds.has(String(product.id))" class="d-block text-secondary mt-1">Đã bán · chỉ chuyển INACTIVE</small></td>
         </tr>
-        <tr v-if="!filteredProducts.length"><td colspan="6" class="text-center text-secondary p-4">{{ products.length ? 'Không tìm thấy sản phẩm phù hợp.' : 'Chưa có sản phẩm nào.' }}</td></tr>
+        <tr v-if="!filteredProducts.length"><td colspan="6" class="text-center text-secondary p-4">{{ loadError && !products.length ? 'Không tải được danh sách sản phẩm. Hãy thử tải lại trang.' : products.length ? 'Không tìm thấy sản phẩm phù hợp.' : 'Chưa có sản phẩm nào.' }}</td></tr>
         </tbody></table></div>
         <nav v-if="pageCount > 1" class="mt-3 d-flex justify-content-center" aria-label="Phân trang sản phẩm quản trị"><ul class="pagination mb-0"><li class="page-item" :class="{ disabled: page === 1 }"><button class="page-link" :disabled="page === 1" @click="page--">Trước</button></li><li v-for="number in pageCount" :key="number" class="page-item" :class="{ active: page === number }"><button class="page-link" @click="page = number">{{ number }}</button></li><li class="page-item" :class="{ disabled: page === pageCount }"><button class="page-link" :disabled="page === pageCount" @click="page++">Sau</button></li></ul></nav>
       </div>

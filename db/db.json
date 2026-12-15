@@ -1,44 +1,94 @@
 {
-  "users": [
+  "orders": [
     {
-      "id": "u1",
-      "username": "admin",
-      "password": "123",
-      "fullName": "Quản trị viên Dủ Phát",
-      "role": "ADMIN",
-      "status": "ACTIVE"
+      "id": "ord101",
+      "userId": "u2",
+      "customerName": "Nguyễn Văn An",
+      "phone": "0909123456",
+      "address": "123 Đường 3/2, Ninh Kiều, Cần Thơ",
+      "items": [
+        {
+          "price": 1250000,
+          "quantity": 1,
+          "productId": "p1",
+          "name": "Nồi Cơm Điện Tử Dủ Phát DP-18L"
+        }
+      ],
+      "totalAmount": 1250000,
+      "status": 4,
+      "createdAt": "01/12/2026, 10:30:00",
+      "subtotal": 1250000,
+      "shipping": 0
     },
     {
-      "id": "u2",
-      "username": "khach1",
-      "password": "123",
-      "fullName": "Nguyễn Văn An",
-      "role": "USER",
-      "status": "ACTIVE"
+      "id": "ord1796814222710",
+      "userId": "u1796784763873",
+      "customerName": "Lê Hoàng Minh",
+      "phone": "0963706031",
+      "address": "can tho",
+      "items": [
+        {
+          "productId": "p5",
+          "name": "Bộ Muỗng Vá Silicone Dủ Phát 5 Món",
+          "price": 99000,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 129000,
+      "status": 4,
+      "createdAt": "18:03:42 9/12/2026"
     },
     {
-      "id": "u3",
-      "username": "khach2",
-      "password": "123",
-      "fullName": "Trần Thị Bình",
-      "role": "USER",
-      "status": "LOCKED"
+      "id": "ordf31854e0301c41ffb44f86df8014cd5a",
+      "userId": "u2",
+      "customerName": "nguyen van B",
+      "phone": "0963706031",
+      "address": "145 thạnh Lợi A, Thạnh Hòa, Cần Thơ",
+      "items": [
+        {
+          "productId": "p10",
+          "name": "Bộ Dao Nhà Bếp Dủ Phát 5 Món",
+          "price": 279000,
+          "quantity": 1
+        },
+        {
+          "productId": "p5",
+          "name": "Bộ Muỗng Vá Silicone Dủ Phát 5 Món",
+          "price": 99000,
+          "quantity": 1
+        },
+        {
+          "productId": "p17",
+          "name": "Chảo Inox 3 Lớp Dủ Phát 26cm",
+          "price": 829000,
+          "quantity": 1
+        }
+      ],
+      "subtotal": 1207000,
+      "shipping": 0,
+      "totalAmount": 1207000,
+      "status": 0,
+      "createdAt": "16:58:28 12/12/2026"
     },
     {
-      "id": "u1796784763873",
-      "fullName": "Lê Hoàng Minh",
-      "username": "test123",
-      "password": "123",
-      "role": "USER",
-      "status": "ACTIVE"
-    },
-    {
-      "id": "uad2e3ca801324d7d956709d82cc968bb",
-      "fullName": "hoang minh",
-      "username": "khach4",
-      "password": "123",
-      "role": "USER",
-      "status": "ACTIVE"
+      "id": "ord30b58d0af04d401390c3d7b00e47dd7a",
+      "userId": "uad2e3ca801324d7d956709d82cc968bb",
+      "customerName": "hoang minh",
+      "phone": "0963706031",
+      "address": "145 thạnh Lợi A, Thạnh Hòa, Cần Thơ",
+      "items": [
+        {
+          "productId": "p6",
+          "name": "Bộ Khăn Lau Bếp Cotton Dủ Phát 6 Chiếc",
+          "price": 129000,
+          "quantity": 1
+        }
+      ],
+      "subtotal": 129000,
+      "shipping": 30000,
+      "totalAmount": 159000,
+      "status": 4,
+      "createdAt": "16:46:38 12/12/2026"
     }
   ],
   "products": [
@@ -632,96 +682,46 @@
       "features": []
     }
   ],
-  "orders": [
+  "users": [
     {
-      "id": "ord101",
-      "userId": "u2",
-      "customerName": "Nguyễn Văn An",
-      "phone": "0909123456",
-      "address": "123 Đường 3/2, Ninh Kiều, Cần Thơ",
-      "items": [
-        {
-          "price": 1250000,
-          "quantity": 1,
-          "productId": "p1",
-          "name": "Nồi Cơm Điện Tử Dủ Phát DP-18L"
-        }
-      ],
-      "totalAmount": 1250000,
-      "status": 4,
-      "createdAt": "01/12/2026, 10:30:00",
-      "subtotal": 1250000,
-      "shipping": 0
+      "id": "u1",
+      "username": "admin",
+      "password": "123",
+      "fullName": "Quản trị viên Dủ Phát",
+      "role": "ADMIN",
+      "status": "ACTIVE"
     },
     {
-      "id": "ord1796814222710",
-      "userId": "u1796784763873",
-      "customerName": "Lê Hoàng Minh",
-      "phone": "0963706031",
-      "address": "can tho",
-      "items": [
-        {
-          "productId": "p5",
-          "name": "Bộ Muỗng Vá Silicone Dủ Phát 5 Món",
-          "price": 99000,
-          "quantity": 1
-        }
-      ],
-      "totalAmount": 129000,
-      "status": 4,
-      "createdAt": "18:03:42 9/12/2026"
+      "id": "u2",
+      "username": "khach1",
+      "password": "123",
+      "fullName": "Nguyễn Văn An",
+      "role": "USER",
+      "status": "ACTIVE"
     },
     {
-      "id": "ordf31854e0301c41ffb44f86df8014cd5a",
-      "userId": "u2",
-      "customerName": "nguyen van B",
-      "phone": "0963706031",
-      "address": "145 thạnh Lợi A, Thạnh Hòa, Cần Thơ",
-      "items": [
-        {
-          "productId": "p10",
-          "name": "Bộ Dao Nhà Bếp Dủ Phát 5 Món",
-          "price": 279000,
-          "quantity": 1
-        },
-        {
-          "productId": "p5",
-          "name": "Bộ Muỗng Vá Silicone Dủ Phát 5 Món",
-          "price": 99000,
-          "quantity": 1
-        },
-        {
-          "productId": "p17",
-          "name": "Chảo Inox 3 Lớp Dủ Phát 26cm",
-          "price": 829000,
-          "quantity": 1
-        }
-      ],
-      "subtotal": 1207000,
-      "shipping": 0,
-      "totalAmount": 1207000,
-      "status": 0,
-      "createdAt": "16:58:28 12/12/2026"
+      "id": "u3",
+      "username": "khach2",
+      "password": "123",
+      "fullName": "Trần Thị Bình",
+      "role": "USER",
+      "status": "LOCKED"
     },
     {
-      "id": "ord30b58d0af04d401390c3d7b00e47dd7a",
-      "userId": "uad2e3ca801324d7d956709d82cc968bb",
-      "customerName": "hoang minh",
-      "phone": "0963706031",
-      "address": "145 thạnh Lợi A, Thạnh Hòa, Cần Thơ",
-      "items": [
-        {
-          "productId": "p6",
-          "name": "Bộ Khăn Lau Bếp Cotton Dủ Phát 6 Chiếc",
-          "price": 129000,
-          "quantity": 1
-        }
-      ],
-      "subtotal": 129000,
-      "shipping": 30000,
-      "totalAmount": 159000,
-      "status": 4,
-      "createdAt": "16:46:38 12/12/2026"
+      "id": "u1796784763873",
+      "fullName": "Lê Hoàng Minh",
+      "username": "test123",
+      "password": "123",
+      "role": "USER",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "uad2e3ca801324d7d956709d82cc968bb",
+      "fullName": "hoang minh",
+      "username": "khach4",
+      "password": "123",
+      "role": "USER",
+      "status": "ACTIVE"
     }
   ]
 }
