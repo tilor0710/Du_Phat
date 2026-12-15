@@ -27,6 +27,8 @@ npm --prefix db run build
 
 - Dữ liệu API được lưu trong `db/db.json` và phục vụ qua json-server.
 - Giỏ hàng dùng khóa `duphat_cart`; cookie `userId` chỉ lưu ID tài khoản đang đăng nhập.
-- `AuthView`, `CartView`, `UserOrdersView` và `AdminProductsView` dùng `apiService.js`. `HomeView`, `ProductsView`, `ProductDetailView`, `UserOrderDetailView`, `AdminDashboardView`, `AdminOrdersView` và `AdminUsersView` vẫn còn dùng `localDatabase.js` trong giai đoạn chuyển tiếp.
+- Các view hiện tại sẽ được chuyển sang `apiService.js` ở Phần 2; một số luồng vẫn đang dùng `localDatabase.js` và `localStorage` trong giai đoạn chuyển tiếp.
 
 Đây là cách lưu phù hợp cho bản demo/chạy cục bộ. `localStorage` và cookie phía trình duyệt không cung cấp xác thực hay phân quyền an toàn cho môi trường triển khai thực tế.
+
+
