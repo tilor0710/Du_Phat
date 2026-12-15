@@ -4,7 +4,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const appRoot = path.resolve(fileURLToPath(new URL('../Du_Phat', import.meta.url)))
-const nodeModules = path.resolve(fileURLToPath(new URL('./node_modules', import.meta.url)))
+const packageRoot = path.dirname(fileURLToPath(import.meta.url))
+const nodeModules = path.join(packageRoot, 'node_modules')
 
 export default defineConfig({
   root: appRoot,
@@ -19,6 +20,9 @@ export default defineConfig({
     ]
   },
   server: {
+    fs: {
+      allow: [appRoot, packageRoot]
+    },
     proxy: {
       '/api': {
         target: 'http://localhost:3001',
