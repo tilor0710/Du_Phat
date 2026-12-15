@@ -39,7 +39,7 @@ export const syncCartStockWithApi = async () => {
   globalState.cart = globalState.cart.flatMap((item) => {
     const product = productsById.get(String(item.productId))
     const stock = Number(product?.stockQuantity)
-    if (!product || !Number.isFinite(stock) || stock <= 0) return []
+    if (product?.status !== 'ACTIVE' || !Number.isFinite(stock) || stock <= 0) return []
 
     item.name = product.name
     item.price = Number(product.price) || 0
@@ -53,6 +53,10 @@ export const syncCartStockWithApi = async () => {
 }
 
 export const addToCart = (product, quantity = 1) => {
+  if (product?.status !== 'ACTIVE') {
+    notify('Sản phẩm hiện không được kinh doanh.', 'warning')
+    return false
+  }
   if (globalState.currentUser?.role === 'ADMIN') {
     notify('Tài khoản ADMIN không sử dụng chức năng mua hàng.', 'warning')
     return false

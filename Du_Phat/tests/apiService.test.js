@@ -163,6 +163,23 @@ describe('API service', () => {
     expect(api.post).not.toHaveBeenCalled()
   })
 
+  it('rejects inactive products even when stock is available', async () => {
+    mockGetResponses({
+      '/users/u1': { id: 'u1', role: 'USER', status: 'ACTIVE' },
+      '/products/p1': { id: 'p1', name: 'Pan', price: 10000, status: 'INACTIVE', stockQuantity: 5 }
+    })
+
+    await expect(createOrderApi({
+      userId: 'u1',
+      customerName: 'Customer',
+      phone: '0900000000',
+      address: 'Address',
+      items: [{ productId: 'p1', quantity: 1 }]
+    })).rejects.toThrow(/không được kinh doanh/i)
+    expect(api.patch).not.toHaveBeenCalled()
+    expect(api.post).not.toHaveBeenCalled()
+  })
+
   it('cancels an owned order and restores product stock', async () => {
     mockGetResponses({
       '/users/u1': { id: 'u1', role: 'USER', status: 'ACTIVE' },

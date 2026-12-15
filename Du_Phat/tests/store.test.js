@@ -16,11 +16,13 @@ describe('cart API synchronization', () => {
     })
     globalState.cart = [
       { productId: 'p1', name: 'Old name', price: 10, image: 'old.jpg', stockQuantity: 8, quantity: 5 },
-      { productId: 'p2', name: 'Unavailable', quantity: 1 }
+      { productId: 'p2', name: 'Unavailable', quantity: 1 },
+      { productId: 'p3', name: 'Discontinued', quantity: 1 }
     ]
     fetchProducts.mockResolvedValue([
       { id: 'p1', name: 'Latest name', price: 20, image: 'new.jpg', status: 'ACTIVE', stockQuantity: 2 },
-      { id: 'p2', name: 'Out of stock', status: 'ACTIVE', stockQuantity: 0 }
+      { id: 'p2', name: 'Out of stock', status: 'ACTIVE', stockQuantity: 0 },
+      { id: 'p3', name: 'Discontinued', status: 'INACTIVE', stockQuantity: 10 }
     ])
   })
 

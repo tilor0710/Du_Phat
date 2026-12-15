@@ -18,7 +18,7 @@ defineProps({ product: { type: Object, required: true } })
       <p class="product-description">{{ product.description }}</p>
       <div class="mt-auto d-flex justify-content-between align-items-center gap-2">
         <strong class="product-price">{{ Number(product.price || 0).toLocaleString('vi-VN') }} ₫</strong>
-        <button class="btn btn-accent btn-sm" :disabled="Number(product.stockQuantity) <= 0" @click="addToCart(product)"><i class="bi bi-bag-plus me-1"></i>{{ Number(product.stockQuantity) <= 0 ? 'Hết hàng' : 'Thêm' }}</button>
+        <button class="btn btn-accent btn-sm" :disabled="product.status !== 'ACTIVE' || Number(product.stockQuantity) <= 0" @click="addToCart(product)"><i class="bi bi-bag-plus me-1"></i>{{ product.status !== 'ACTIVE' ? 'Ngừng bán' : Number(product.stockQuantity) <= 0 ? 'Hết hàng' : 'Thêm' }}</button>
       </div>
     </div>
   </article>

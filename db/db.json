@@ -36,7 +36,9 @@
       ],
       "totalAmount": 129000,
       "status": 4,
-      "createdAt": "18:03:42 9/12/2026"
+      "createdAt": "18:03:42 9/12/2026",
+      "subtotal": 99000,
+      "shipping": 30000
     },
     {
       "id": "ordf31854e0301c41ffb44f86df8014cd5a",

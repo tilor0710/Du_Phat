@@ -51,14 +51,16 @@ describe('Inventory', () => {
   it('detects missing product in cart', () => {
     expect(validateCartStock([{ productId: 'missing', name: 'Test', quantity: 1 }], [])[0]).toContain('không còn tồn tại')
   })
-  it('PRODUCT-002/015: adds first item safely and rejects zero stock', () => {
+  it('PRODUCT-002/015: adds active items and rejects inactive or zero-stock products', () => {
     vi.stubGlobal('window', { setTimeout: vi.fn() })
     vi.stubGlobal('localStorage', { setItem: vi.fn(), getItem: vi.fn(() => '[]') })
     globalState.cart = []
     globalState.currentUser = { role: 'USER' }
-    expect(addToCart({ id: 'p1', name: 'Test', price: 100000, stockQuantity: 5 }, 1)).toBe(true)
+    expect(addToCart({ id: 'p1', name: 'Test', price: 100000, stockQuantity: 5, status: 'ACTIVE' }, 1)).toBe(true)
     expect(globalState.cart).toHaveLength(1)
-    expect(addToCart({ id: 'p2', name: 'Hết hàng', price: 100000, stockQuantity: 0 }, 1)).toBe(false)
+    expect(addToCart({ id: 'p2', name: 'Ngừng bán', price: 100000, stockQuantity: 5, status: 'INACTIVE' }, 1)).toBe(false)
+    expect(addToCart({ id: 'p3', name: 'Hết hàng', price: 100000, stockQuantity: 0, status: 'ACTIVE' }, 1)).toBe(false)
+    expect(globalState.cart).toHaveLength(1)
     vi.unstubAllGlobals()
   })
 })
