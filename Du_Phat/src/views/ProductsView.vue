@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { getProducts } from '../config/localDatabase.js'
+import { fetchProducts } from '../services/apiService.js'
 import { notify } from '../config/store.js'
 import ProductCard from '../components/common/ProductCard.vue'
 
@@ -51,7 +51,7 @@ const pageNumbers = computed(() => {
 
 onMounted(async () => {
   try {
-    products.value = getProducts({ status: 'ACTIVE' })
+    products.value = await fetchProducts({ status: 'ACTIVE' })
   } catch (error) {
     notify('Không tải được sản phẩm. Vui lòng thử lại.', 'danger')
   } finally {

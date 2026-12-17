@@ -35,6 +35,8 @@ a { color: inherit; }
 .product-image-wrap { height: 220px; background: #edf2f7; position: relative; overflow: hidden; }
 .product-image { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
 .product-card:hover .product-image { transform: scale(1.055); }
+.product-detail-image { height: clamp(320px, 42vw, 520px); padding: clamp(1rem, 3vw, 2rem); }
+.product-detail-image img { object-fit: contain; }
 .product-tag { position: absolute; top: 13px; left: 13px; padding: .35rem .65rem; border-radius: 30px; color: var(--navy); background: #fff; font-size: .7rem; font-weight: 700; }
 .quick-view { position: absolute; bottom: 12px; right: 12px; background: #fff; color: var(--navy); border-radius: 50%; width: 38px; height: 38px; display: grid; place-items: center; text-decoration: none; opacity: 0; transform: translateY(5px); transition: .2s ease; }
 .product-card:hover .quick-view { opacity: 1; transform: translateY(0); }

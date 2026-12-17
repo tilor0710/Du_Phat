@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { formatCurrency } from '../config/constants.js'
-import { getProductById, getProducts } from '../config/localDatabase.js'
+import { fetchProductById, fetchProducts } from '../services/apiService.js'
 import { addToCart, notify } from '../config/store.js'
 import ProductCard from '../components/common/ProductCard.vue'
 
@@ -37,10 +37,12 @@ const specificationRows = computed(() => {
 
 onMounted(async () => {
   try {
-    const item = getProductById(route.params.id)
+    const [item, all] = await Promise.all([
+      fetchProductById(route.params.id),
+      fetchProducts({ status: 'ACTIVE' })
+    ])
     if (item?.status !== 'ACTIVE') return
     product.value = item
-    const all = getProducts({ status: 'ACTIVE' })
     related.value = all.filter((candidate) => candidate.category === item.category && candidate.id !== item.id).slice(0, 4)
   } catch (error) {
     notify('Không tải được thông tin sản phẩm.', 'danger')
@@ -58,7 +60,9 @@ onMounted(async () => {
     <section class="surface-card p-3 p-lg-5">
       <div class="row g-5">
         <div class="col-lg-6">
-          <div class="rounded-4 overflow-hidden bg-light"><img :src="gallery[0]" :alt="product.name" class="w-100" style="height:440px;object-fit:cover"></div>
+          <div class="product-detail-image rounded-4 overflow-hidden bg-light">
+            <img :src="gallery[0]" :alt="product.name" class="w-100 h-100" loading="eager">
+          </div>
           <div v-if="gallery.length > 1" class="d-flex gap-2 mt-3"><img v-for="(image, index) in gallery" :key="image" :src="image" :alt="`${product.name} ${index + 1}`" class="rounded-3" style="width:76px;height:76px;object-fit:cover"></div>
         </div>
         <div class="col-lg-6">
