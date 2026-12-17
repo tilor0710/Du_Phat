@@ -69,7 +69,7 @@
       "subtotal": 1207000,
       "shipping": 0,
       "totalAmount": 1207000,
-      "status": 0,
+      "status": 3,
       "createdAt": "16:58:28 12/12/2026"
     },
     {
@@ -91,6 +91,44 @@
       "totalAmount": 159000,
       "status": 4,
       "createdAt": "16:46:38 12/12/2026"
+    },
+    {
+      "id": "ord14b8647388084614961629b7f78d930f",
+      "userId": "uf1c501d7dd0e4f4298530c05337bab2e",
+      "customerName": "le hoang minh",
+      "phone": "0963706031",
+      "address": "can tho",
+      "items": [
+        {
+          "productId": "p1",
+          "name": "Nồi Cơm Điện Tử Dủ Phát DP-18L",
+          "price": 1250000,
+          "quantity": 1
+        },
+        {
+          "productId": "p16",
+          "name": "Ấm Đun Siêu Tốc Dủ Phát 1.8L",
+          "price": 729000,
+          "quantity": 1
+        },
+        {
+          "productId": "p18",
+          "name": "Máy Xay Cầm Tay Dủ Phát 2 Tốc Độ",
+          "price": 949000,
+          "quantity": 1
+        },
+        {
+          "productId": "p19",
+          "name": "Nồi Áp Suất Dủ Phát 5L",
+          "price": 1090000,
+          "quantity": 1
+        }
+      ],
+      "subtotal": 4018000,
+      "shipping": 0,
+      "totalAmount": 4018000,
+      "status": 4,
+      "createdAt": "15:40:59 17/12/2026"
     }
   ],
   "products": [
@@ -116,7 +154,7 @@
       ],
       "status": "ACTIVE",
       "code": "p1",
-      "stockQuantity": 20
+      "stockQuantity": 19
     },
     {
       "id": "p2",
@@ -476,7 +514,7 @@
       ],
       "status": "ACTIVE",
       "code": "p16",
-      "stockQuantity": 24
+      "stockQuantity": 23
     },
     {
       "id": "p17",
@@ -524,7 +562,7 @@
       ],
       "status": "ACTIVE",
       "code": "p18",
-      "stockQuantity": 26
+      "stockQuantity": 25
     },
     {
       "id": "p19",
@@ -548,7 +586,7 @@
       ],
       "status": "ACTIVE",
       "code": "p19",
-      "stockQuantity": 27
+      "stockQuantity": 26
     },
     {
       "id": "p20",
@@ -729,6 +767,14 @@
       "id": "uad2e3ca801324d7d956709d82cc968bb",
       "fullName": "hoang minh",
       "username": "khach4",
+      "password": "123",
+      "role": "USER",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "uf1c501d7dd0e4f4298530c05337bab2e",
+      "fullName": "le hoang minh",
+      "username": "khach5",
       "password": "123",
       "role": "USER",
       "status": "ACTIVE"

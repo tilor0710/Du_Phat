@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { formatCurrency } from '../../config/constants.js'
 import { notify } from '../../config/store.js'
-import { getOrders, getProducts, getUsers } from '../../config/localDatabase.js'
+import { fetchOrders, fetchProducts, fetchUsers } from '../../services/apiService.js'
 
 const orders = ref([])
 const products = ref([])
@@ -19,7 +19,9 @@ const stats = computed(() => [
 
 onMounted(async () => {
   try {
-    const [orderData, productData, userData] = [getOrders(), getProducts(), getUsers({ role: 'USER' })]
+    const [orderData, productData, userData] = await Promise.all([
+      fetchOrders(), fetchProducts(), fetchUsers({ role: 'USER' })
+    ])
     orders.value = orderData
     products.value = productData
     users.value = userData.filter((user) => user.role === 'USER')

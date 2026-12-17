@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 import { ORDER_STATUS, CookieHelper, formatCurrency } from '../config/constants.js'
 import { notify } from '../config/store.js'
 import { canCancelUserOrder, canCompleteUserOrder, normalizeUserId, orderBelongsToUser } from '../config/orderUtils.js'
-import { cancelOrder, completeOrder, getOrderById, saveCompletedOrderToDatabaseFile } from '../config/localDatabase.js'
+import { cancelOrderApi, completeOrderApi, fetchOrderById } from '../services/apiService.js'
 
 const route = useRoute()
 const order = ref(null)
@@ -23,7 +23,7 @@ const loadOrder = async () => {
     return
   }
   try {
-    const result = getOrderById(requestedId, userId)
+    const result = await fetchOrderById(requestedId, userId)
     if (sequence === loadSequence && orderBelongsToUser(result, userId)) order.value = result
   } catch (error) {
     notify('Không tải được chi tiết đơn hàng.', 'danger')
@@ -43,9 +43,8 @@ const updateStatus = async (status) => {
   busy.value = true
   try {
     order.value = status === -1
-      ? cancelOrder(order.value.id, userId)
-      : completeOrder(order.value.id, userId)
-    if (status === 4) await saveCompletedOrderToDatabaseFile(order.value)
+      ? await cancelOrderApi(order.value.id, userId)
+      : await completeOrderApi(order.value.id, userId)
     notify(status === 4 ? 'Đã xác nhận nhận hàng.' : 'Đơn hàng đã được huỷ.')
   } catch (error) {
     if (error.message.includes('(409)')) {

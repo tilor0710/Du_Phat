@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import { getUsers, setUserStatus } from '../../config/localDatabase.js'
+import { fetchUsers, updateUserStatusApi } from '../../services/apiService.js'
 import { notify } from '../../config/store.js'
 
 const users = ref([])
@@ -8,7 +8,9 @@ const loading = ref(true)
 const busyUserId = ref(null)
 const loadUsers = async () => {
   try {
-    users.value = getUsers({ role: 'USER' })
+    const data = await fetchUsers({ role: 'USER' })
+    if (!Array.isArray(data)) throw new Error('Dữ liệu người dùng không hợp lệ.')
+    users.value = data.filter((user) => user.role === 'USER')
   } catch (error) {
     notify('Không tải được danh sách người dùng.', 'danger')
   } finally {
@@ -22,7 +24,7 @@ const toggleLock = async (user) => {
   busyUserId.value = user.id
   const nextStatus = user.status === 'ACTIVE' ? 'LOCKED' : 'ACTIVE'
   try {
-    Object.assign(user, setUserStatus(user.id, nextStatus))
+    Object.assign(user, await updateUserStatusApi(user.id, nextStatus))
     notify(nextStatus === 'LOCKED' ? 'Đã khoá tài khoản.' : 'Đã mở khoá tài khoản.')
   } catch (error) {
     notify('Không thể thay đổi trạng thái tài khoản.', 'danger')

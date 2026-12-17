@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { ORDER_STATUS, CookieHelper, formatCurrency } from '../../config/constants.js'
 import { notify } from '../../config/store.js'
-import { advanceOrderStatus, cancelOrder, getOrders, getOrderById } from '../../config/localDatabase.js'
+import { advanceOrderStatusApi, cancelOrderApi, fetchOrders, fetchOrderById } from '../../services/apiService.js'
 
 const orders = ref([])
 const loading = ref(true)
@@ -10,7 +10,9 @@ const busyOrderId = ref(null)
 
 const loadOrders = async () => {
   try {
-    orders.value = getOrders().reverse()
+    const data = await fetchOrders()
+    if (!Array.isArray(data)) throw new Error('Dữ liệu đơn hàng không hợp lệ.')
+    orders.value = data.reverse()
   } catch (error) {
     notify('Không tải được danh sách đơn hàng.', 'danger')
   } finally {
@@ -25,7 +27,8 @@ const updateStatus = async (order, nextStatus) => {
   try {
     const userId = CookieHelper.get('userId')
     if (!userId) throw new Error('Phiên đăng nhập không hợp lệ.')
-    const current = getOrderById(order.id)
+    const current = await fetchOrderById(order.id)
+    if (!current) throw new Error('Không tìm thấy đơn hàng.')
     const canCancel = nextStatus === -1 && [0, 1].includes(current.status)
     const canAdvance = nextStatus === current.status + 1 && current.status >= 0 && current.status <= 2
     if (!canCancel && !canAdvance) {
@@ -35,8 +38,8 @@ const updateStatus = async (order, nextStatus) => {
     }
     if (canCancel && !window.confirm(`Bạn có chắc muốn huỷ đơn hàng #${order.id}?`)) return
     const updated = nextStatus === -1
-      ? cancelOrder(order.id, userId)
-      : advanceOrderStatus(order.id, userId, nextStatus)
+      ? await cancelOrderApi(order.id, userId)
+      : await advanceOrderStatusApi(order.id, userId, nextStatus)
     Object.assign(order, updated)
     notify(nextStatus === -1 ? 'Đã huỷ đơn hàng.' : `Đã cập nhật: ${ORDER_STATUS[nextStatus].text}.`)
   } catch (error) {
